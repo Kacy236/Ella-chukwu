@@ -6,7 +6,11 @@ import { nav } from "@/lib/content";
 
 const primary = nav.slice(0, 5); // Home, About, Expertise, Speaking, Media
 const more = nav.slice(5);       // Books & Resources, Contact
-const overlayPages = ["/", "/speaking"]; // pages that open on a dark hero
+
+// Pages that open on a dark hero: header starts transparent with light text
+const darkHeroPages = ["/", "/about", "/expertise", "/speaking", "/media", "/books"];
+// Pages that open on a light hero: header floats on top but stays light
+const lightHeroPages = ["/contact"];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -34,9 +38,11 @@ export default function Header() {
     closeTimer.current = setTimeout(() => setMoreOpen(false), 140);
   };
 
+  // On every page change: close menus and re-check scroll position
   useEffect(() => {
     setOpen(false);
     setMoreOpen(false);
+    setScrolled(window.scrollY > 24);
   }, [path]);
 
   useEffect(() => {
@@ -60,9 +66,12 @@ export default function Header() {
     };
   }, []);
 
-  const overlay = overlayPages.includes(path);
+  const darkHero = darkHeroPages.includes(path);
+  const lightHero = lightHeroPages.includes(path);
+  const overlay = darkHero || lightHero;
+  const solid = scrolled || lightHero; // light pages always show the light bar
   const moreActive = more.some((n) => n.href === path);
-  const cls = ["site-header", overlay && "overlay", scrolled && "scrolled", open && "menu-open"]
+  const cls = ["site-header", overlay && "overlay", solid && "scrolled", open && "menu-open"]
     .filter(Boolean)
     .join(" ");
 

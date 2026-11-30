@@ -7,6 +7,8 @@ import Image from "next/image";
 import { speaking, engagements } from "@/lib/content";
 import EnquiryForm, { speakingFields } from "@/components/EnquiryForm";
 
+const SPEAKING_EMAIL = "ellastics@gmail.com ";
+
 interface ScrollRevealItemProps {
   children: ReactNode;
   className?: string;
@@ -108,6 +110,14 @@ const trackRecordHighlights = [
 ];
 
 export default function Speaking() {
+  const directSpeakingMailto = `mailto:${encodeURIComponent(
+    SPEAKING_EMAIL
+  )}?subject=${encodeURIComponent(
+    "Speaking Invitation — Ella Chuku"
+  )}&body=${encodeURIComponent(
+    "Enquiry Focus: Speaking & Keynotes\nEvent Name:\nEvent Date:\nLocation:\nProposed Topic:\nFormat:\nDetails:\n"
+  )}`;
+
   return (
     <>
       <section className="spk-hero" aria-labelledby="spk-hero-heading">
@@ -340,12 +350,17 @@ export default function Speaking() {
             <h2 id="spk-book-heading">Book Ella</h2>
             <p className="spk-book-lead">
               Share your event dates, format, audience profile, and topic
-              direction. We’ll follow up with availability and next steps.
+              direction. Enquiries route to{" "}
+              <a href={`mailto:${SPEAKING_EMAIL}`}>{SPEAKING_EMAIL}</a>, and
+              we’ll follow up with availability and next steps.
             </p>
             <ul className="spk-book-notes">
               <li>Keynotes, fireside chats, panels &amp; workshops</li>
               <li>Customised around your event theme &amp; audience</li>
-              <li>Direct coordination for organisers &amp; programme teams</li>
+              <li>
+                Direct desk:{" "}
+                <a href={directSpeakingMailto}>{SPEAKING_EMAIL}</a>
+              </li>
             </ul>
           </ScrollRevealItem>
 
@@ -355,6 +370,8 @@ export default function Speaking() {
                 kind="speaking"
                 fields={speakingFields}
                 button="Send speaking enquiry"
+                recipientEmail={SPEAKING_EMAIL}
+                focus="Speaking & Keynotes"
               />
             </div>
           </ScrollRevealItem>

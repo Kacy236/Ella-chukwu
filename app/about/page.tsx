@@ -4,7 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Cta } from "@/components/Parts";
+import { Cta, Empty } from "@/components/Parts";
 import { site, organisations } from "@/lib/content";
 
 interface ScrollRevealItemProps {
@@ -74,54 +74,54 @@ const longVersionChapters = [
   {
     number: "01",
     tag: "STRATEGY",
-    heading: "Structure before scale.",
+    heading: "Business strategy & enterprise development.",
     paragraphs: [
-      "Ella Chuku has spent over fifteen years working inside operational environments where ideas only succeed if the systems behind them hold. Rather than treating growth as noise or urgency, her approach starts with clear workflows, defined accountability, and repeatable standards.",
-      "Across consulting engagements and enterprise teams, she helps organisations replace ad-hoc habits with operating structures that can carry real volume without breaking down.",
+      "Since 2007, Ella Chuku has built a career around helping entrepreneurs, business leaders, and organisations move beyond ideas into structured, sustainable, and efficiently managed enterprises.",
+      "Her approach centres on helping leaders identify operational gaps, establish effective systems, strengthen organisational structures, and develop strategies that support long-term growth.",
     ],
     ctaLabel: "Explore expertise",
     ctaHref: "/services",
   },
   {
     number: "02",
-    tag: "PRODUCTION",
-    heading: "Events & entertainment done properly.",
+    tag: "OPERATIONS & SYSTEMS",
+    heading: "Business operations & systems development.",
     paragraphs: [
-      "Through A2Z Events (All To Zilch Events), Ella leads event and entertainment consultancy where creative ambition meets strict logistical discipline. High-visibility productions demand calm coordination across vendors, timelines, talent, and live environments.",
-      "Every engagement is built around precision on the ground so audiences experience seamless delivery while organisers stay in control.",
+      "Good intentions rarely survive without the right operational foundations behind them. Ella focuses on developing practical systems, workflows, and operating structures that enable businesses to function efficiently, maintain consistency, and scale sustainably.",
+      "When internal processes and structures are clearly established, teams gain the discipline needed to execute reliably without constant friction.",
+    ],
+    ctaLabel: "View services",
+    ctaHref: "/services",
+  },
+  {
+    number: "03",
+    tag: "EVENTS & HOSPITALITY",
+    heading: "Events, entertainment & hospitality.",
+    paragraphs: [
+      "Through A2Z Events (All To Zilch Events), Ella brings strategic and operational perspectives to the business of events, entertainment, and hospitality.",
+      "She has particular interest in the systems, management structures, and customer experiences that sustain successful enterprises in high-activity and venue environments.",
     ],
     ctaLabel: "Book or inquire",
     ctaHref: "/contact",
   },
   {
-    number: "03",
-    tag: "VENUES",
-    heading: "Managing spaces that people gather in.",
+    number: "04",
+    tag: "LEADERSHIP",
+    heading: "Leadership & organisational development.",
     paragraphs: [
-      "Venue management requires an eye for both atmosphere and order. From spatial flow and guest readiness to operational oversight, Ella brings practical structure to high-activity environments.",
-      "The goal is always consistent: spaces that run smoothly under pressure and leave a lasting impression long after doors close.",
+      "Sustainable growth requires intentional structures, effective systems, strategic leadership, and consistent execution—not ideas alone.",
+      "Ella helps business owners and organisational leaders build teams, structures, and management systems that support effective execution and enduring performance.",
     ],
     ctaLabel: "Work with Ella",
     ctaHref: "/contact",
-  },
-  {
-    number: "04",
-    tag: "SYSTEMS",
-    heading: "Practical systems for everyday growth.",
-    paragraphs: [
-      "Good intentions rarely survive without the right tools and processes behind them. As a Systems Development Specialist, Ella focuses on aligning people, processes, and operational systems so teams can execute with less friction.",
-      "When internal operations are clearly mapped and measurable, founders and leaders gain the visibility needed to make sharper decisions.",
-    ],
-    ctaLabel: "View services",
-    ctaHref: "/services",
   },
   {
     number: "05",
     tag: "ENTERPRISE",
     heading: "Building through Future Now Innovations & Concepts.",
     paragraphs: [
-      "As Managing Partner at Future Now Innovations & Concepts, Ella partners on initiatives that bridge strategic thinking, structured execution, and forward-looking enterprise development.",
-      "Her work focuses on turning promising concepts into disciplined, durable ventures with clear commercial and operational footing.",
+      "Alongside her role as Principal Consultant at A2Z Events (All To Zilch Events), Ella serves as Managing Partner at Future Now Innovations & Concepts.",
+      "Her leadership across both reflects a consistent commitment to strategic thinking, operational efficiency, and sustainable business development.",
     ],
     ctaLabel: "See organisations",
     ctaHref: "#organisations",
@@ -131,8 +131,8 @@ const longVersionChapters = [
     tag: "VOICE",
     heading: "Speaking, advisory & lasting standards.",
     paragraphs: [
-      "Beyond hands-on consultancy, Ella shares grounded lessons on business structure, operational leadership, events, and disciplined execution with founders, teams, and audiences.",
-      "Every conversation is aimed at moving from inspiration to practical action that holds up in the real world.",
+      "Through her consulting and speaking engagements, Ella challenges conventional approaches to entrepreneurship and inspires business owners and emerging leaders to build organisations designed not just to start, but to last.",
+      "Every conversation connects practical operational experience to long-term enterprise sustainability.",
     ],
     ctaLabel: "Invite Ella to speak",
     ctaHref: "/speaking#book",
@@ -142,7 +142,7 @@ const longVersionChapters = [
 const bioHighlights = [
   {
     dt: "Experience",
-    dd: "15+ years across operations, events & systems",
+    dd: "15+ years since 2007 across operations, enterprise, hospitality & events",
   },
   {
     dt: "Principal Consultant",
@@ -156,55 +156,55 @@ const bioHighlights = [
 
 const careerMilestones = [
   {
-    period: "Foundation",
-    role: "Early Operational & Ground Execution",
-    organisation: "Operations, Events & Coordination",
+    period: "Since 2007",
+    role: "Foundations in Business Operations & Events",
+    organisation: "Enterprise, Hospitality & Events",
     milestone:
-      "Built foundational discipline managing live environments, vendor timelines, client expectations, and day-to-day operational details under real-world pressure.",
+      "Began building over 15 years of hands-on experience helping businesses move from early ideas into structured, efficiently managed operations.",
   },
   {
-    period: "Expansion",
-    role: "Events, Entertainment & Venue Leadership",
-    organisation: "A2Z Events (All To Zilch Events)",
-    milestone:
-      "Scaled event and entertainment consultancy alongside venue oversight, unifying creative production with structured planning, crowd readiness, and accountable delivery.",
-  },
-  {
-    period: "Systems",
-    role: "Systems Development & Process Architecture",
+    period: "Systems & Structure",
+    role: "Operational Architecture & Process Design",
     organisation: "Business Operations & Advisory",
     milestone:
-      "Helped growing teams replace ad-hoc workflows with clear operating procedures, defined roles, and repeatable systems that support sustainable expansion.",
+      "Focused on identifying operational gaps, strengthening organisational structures, and establishing systems that support consistency and sustainable growth.",
+  },
+  {
+    period: "Events & Venues",
+    role: "Principal Consultant — Events, Entertainment & Hospitality",
+    organisation: "A2Z Events (All To Zilch Events)",
+    milestone:
+      "Led strategic and operational consulting across events, entertainment, and hospitality, emphasising management structures and customer experience.",
   },
   {
     period: "Present",
     role: "Principal Consultant & Managing Partner",
     organisation: "A2Z Events & Future Now Innovations & Concepts",
     milestone:
-      "Leads operational strategy, venture execution, and speaking engagements—guiding organisations to turn ambition into structured, measurable outcomes.",
+      "Drives strategic leadership, operational efficiency, and speaking engagements—guiding leaders to build enterprises designed to last.",
   },
 ];
 
 const philosophyPillars = [
   {
     num: "01",
-    title: "Business structure",
-    text: "Growth without structure creates strain. Clear roles, decision lines, and operating rhythms give teams the stability to scale without losing control.",
+    title: "Build with structure",
+    text: "Sustainable enterprises start with intentional structures, clear roles, and operational foundations that support long-term growth.",
   },
   {
     num: "02",
-    title: "Operational discipline",
-    text: "Excellence lives in preparation and follow-through—clear checklists, realistic timelines, and calm problem-solving when live conditions shift.",
+    title: "Lead with strategy",
+    text: "Strategic leadership aligns daily decisions with broader enterprise goals, turning ambition into disciplined direction.",
   },
   {
     num: "03",
-    title: "Service & people",
-    text: "Systems only work when people understand them and feel supported. Strong leadership sets clear standards while equipping teams to own their craft.",
+    title: "Grow with systems",
+    text: "Effective systems, management structures, and customer-focused processes allow organisations to scale consistently and endure.",
   },
   {
     num: "04",
-    title: "Decisive execution",
-    text: "Ideas only create value once they ship and hold up in practice. Every plan is tied to clear milestones, accountability, and tangible results.",
+    title: "Execute with consistency",
+    text: "Ideas alone do not sustain a business—consistent execution and accountable teams turn plans into lasting reality.",
   },
 ];
 
@@ -213,12 +213,12 @@ export default function About() {
     <>
       <section className="about-hero">
         <div className="wrap about-hero-inner">
-          <span className="about-hero-kicker">About</span>
+          <span className="about-hero-kicker">About · Since 2007</span>
           <h1>
             The Story of <em>Ella</em>
           </h1>
           <p className="about-hero-lead">
-            From fifteen-plus years of operational leadership to structuring high-growth enterprises, events, and venues — one body of work built on systems, clarity, and disciplined execution.
+            Build with structure. Lead with strategy. Grow with systems — over 15 years of experience helping organisations turn ideas into structured, sustainable enterprises.
           </p>
         </div>
       </section>
@@ -237,10 +237,10 @@ export default function About() {
           <ScrollRevealItem className="editorial-content" index={1}>
             <h2>More than a title. A standard of execution.</h2>
             <p className="drop-cap">
-              Ella Chuku brings over fifteen years of hands-on leadership across business operations, events, entertainment and venue management — helping organisations turn complex ideas into disciplined, repeatable realities.
+              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.
             </p>
             <p>
-              As Principal Consultant at A2Z Events and Managing Partner at Future Now Innovations &amp; Concepts, she works closely with founders, institutions and executive teams to eliminate operational friction, build scalable frameworks and lead high-stakes projects from concept to delivery.
+              Since 2007, she has helped businesses move beyond ideas into structured, sustainable and efficiently managed enterprises as Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
             </p>
             <p className="editorial-sig">— {site.name}</p>
           </ScrollRevealItem>
@@ -253,7 +253,7 @@ export default function About() {
             <span className="long-version-kicker">The Long Version</span>
             <h2 id="long-version-heading">One life, told properly.</h2>
             <p className="long-version-lead">
-              Ella Chuku has built a career across business operations, events, entertainment, venue management, and systems development. What follows is the fuller account — how structured thinking, hands-on execution, and leadership across ventures come together in practice.
+              Ella Chuku’s work spans business strategy, operational systems, events, entertainment, hospitality, and leadership development. Here is how those pillars come together in practice.
             </p>
           </div>
 
@@ -306,13 +306,13 @@ export default function About() {
 
           <ScrollRevealItem className="bio-card" index={1} delayMs={100}>
             <p className="bio-dropcap">
-              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist. With over 15 years of professional experience, her work focuses on helping organisations build sustainable businesses through structure, systems and strategic execution.
+              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.
             </p>
             <p>
-              She is the Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
+              Since 2007, she has built a career around helping businesses move beyond ideas into structured, sustainable and efficiently managed enterprises, serving as Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
             </p>
             <p className="bio-closing">
-              Across every engagement, her emphasis remains clear: turn ambition into disciplined processes, strengthen day-to-day execution, and build operational foundations that last.
+              Her work focuses on helping entrepreneurs, business leaders and organisations identify operational gaps, establish effective systems, strengthen organisational structures and build enterprises designed not just to start, but to last.
             </p>
           </ScrollRevealItem>
         </div>
@@ -322,11 +322,11 @@ export default function About() {
         <div className="wrap">
           <div className="journey-head">
             <div>
-              <span className="section-kicker">15+ Years in Practice</span>
+              <span className="section-kicker">Since 2007 · 15+ Years</span>
               <h2 id="journey-heading">Career journey</h2>
             </div>
             <p className="journey-lead">
-              A progression shaped by hands-on delivery across operations, live events, venue management, and systems development.
+              A progression across business operations, enterprise development, hospitality, and events leadership.
             </p>
           </div>
 
@@ -356,14 +356,14 @@ export default function About() {
         <div className="wrap">
           <div className="philosophy-top">
             <div className="philosophy-intro">
-              <span className="section-kicker">How Ella Works</span>
+              <span className="section-kicker">Guiding Philosophy</span>
               <h2 id="philosophy-heading">Leadership &amp; philosophy</h2>
               <p className="philosophy-lead">
-                Sustainable organisations are built deliberately. Ella’s approach brings together clear business architecture, steady operational discipline, people-first service, and focused execution.
+                Sustainable businesses are not built on ideas alone. They require intentional structures, effective systems, strategic leadership and consistent execution.
               </p>
             </div>
             <blockquote className="philosophy-quote">
-              “Structure turns good intentions into repeatable results—especially when the stakes and pace are high.”
+              “Build with structure. Lead with strategy. Grow with systems.”
             </blockquote>
           </div>
 
@@ -383,18 +383,49 @@ export default function About() {
 
       <section id="organisations" className="ruled">
         <div className="wrap">
-          <h2>Organisations</h2>
-          <div className="cards">
-            {organisations.map((o, idx) => (
-              <ScrollRevealItem key={o.name} index={idx} delayMs={90}>
-                <article className="card">
-                  <h3>{o.name}</h3>
-                  <div className="role">{o.role}</div>
-                  <p className="muted">{o.description || "Approved description, logo and links to be added."}</p>
-                </article>
-              </ScrollRevealItem>
-            ))}
+          <div className="home-kit-head">
+            <div>
+              <span className="section-kicker">Leadership &amp; Practice</span>
+              <h2>Organisations</h2>
+            </div>
+            <Link className="btn ghost-dark" href="/contact">
+              Inquire about partnerships
+            </Link>
           </div>
+
+          {organisations.length === 0 ? (
+            <div className="cards">
+              <Empty title="No organisations listed yet">
+                Verified organisation profiles will appear here once added.
+              </Empty>
+            </div>
+          ) : (
+            <div className="cards">
+              {organisations.map((o, idx) => (
+                <ScrollRevealItem key={o.name} index={idx} delayMs={90}>
+                  <article className="card">
+                    <span className="home-kit-num">0{idx + 1}</span>
+                    <h3>{o.name}</h3>
+                    <div className="role">{o.role}</div>
+                    {o.description ? (
+                      <p>{o.description}</p>
+                    ) : (
+                      <p className="muted">
+                        Approved organisation overview, logo and links pending from Ella’s team.
+                      </p>
+                    )}
+                    {o.href ? (
+                      <a href={o.href} target="_blank" rel="noopener noreferrer">
+                        Visit website →
+                      </a>
+                    ) : (
+                      <Link href="/contact">Connect regarding {o.name} →</Link>
+                    )}
+                  </article>
+                </ScrollRevealItem>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

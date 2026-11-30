@@ -1,11 +1,12 @@
 "use client";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/lib/content";
 
 const primary = nav.slice(0, 5); // Home, About, Expertise, Speaking, Media
-const more = nav.slice(5);       // Books & Resources, Contact
+const more = nav.slice(5); // Books & Resources, Contact
 
 // Pages that open on a dark hero: header starts transparent with light text
 const darkHeroPages = ["/", "/about", "/expertise", "/speaking", "/media", "/books"];
@@ -56,7 +57,9 @@ export default function Header() {
     const onDown = (e: MouseEvent) => {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMoreOpen(false); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMoreOpen(false);
+    };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -75,16 +78,26 @@ export default function Header() {
     .filter(Boolean)
     .join(" ");
 
+  const logoSrc = scrolled ? "/images/logo-2.svg" : "/images/logo.svg";
+
   return (
     <header className={cls}>
       <div className="wrap bar">
-        <Link className="logo" href="/">Ella Chuku</Link>
+        <Link className="logo header-logo" href="/" aria-label="Ella Chuku — Home">
+          <img
+            src={logoSrc}
+            alt="Ella Chuku"
+            className="header-logo-img"
+          />
+        </Link>
 
         <nav id="nav" className={open ? "open" : ""} aria-label="Main">
           <ul>
             {primary.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
+                <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>
+                  {n.label}
+                </Link>
               </li>
             ))}
             <li
@@ -117,16 +130,22 @@ export default function Header() {
               <ul className={`dropdown${moreOpen ? " show" : ""}`}>
                 {more.map((n) => (
                   <li key={n.href}>
-                    <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>
+                    <Link href={n.href} aria-current={path === n.href ? "page" : undefined}>
+                      {n.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
             </li>
           </ul>
-          <Link className="pill mobile-pill" href="/contact">Work with Ella</Link>
+          <Link className="pill mobile-pill" href="/contact">
+            Work with Ella
+          </Link>
         </nav>
 
-        <Link className="pill desktop-pill" href="/contact">Work with Ella</Link>
+        <Link className="pill desktop-pill" href="/contact">
+          Work with Ella
+        </Link>
         <button
           className="burger"
           aria-expanded={open}

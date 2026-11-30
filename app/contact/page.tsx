@@ -6,6 +6,8 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 import EnquiryForm, { contactFields } from "@/components/EnquiryForm";
 
+const RECIPIENT_EMAIL = "ellastics@gmail.com ";
+
 interface ScrollRevealItemProps {
   children: ReactNode;
   className?: string;
@@ -106,6 +108,18 @@ export default function Contact() {
     socials: Array<{ label: string; href: string }>;
   };
 
+  const targetEmail = siteInfo.email || RECIPIENT_EMAIL;
+  const currentTrack =
+    enquiryTracks.find((t) => t.code === activeTrack) ?? enquiryTracks[0];
+
+  const directMailHref = `mailto:${encodeURIComponent(
+    targetEmail
+  )}?subject=${encodeURIComponent(
+    `Enquiry [${currentTrack.code} · ${currentTrack.title}] — Ella Chuku`
+  )}&body=${encodeURIComponent(
+    `Enquiry Focus: ${currentTrack.title}\n\nDetails:\n`
+  )}`;
+
   return (
     <>
       <section className="cnt-alt-masthead" aria-labelledby="cnt-alt-heading">
@@ -124,7 +138,8 @@ export default function Contact() {
             <p className="cnt-alt-lead">
               Whether you are planning an event, strengthening business
               operations, inviting Ella to speak, or reaching out for press and
-              collaborations, start here.
+              collaborations, start here or email{" "}
+              <a href={`mailto:${targetEmail}`}>{targetEmail}</a>.
             </p>
           </div>
 
@@ -168,13 +183,13 @@ export default function Contact() {
               <div className="cnt-alt-form-header">
                 <div>
                   <span className="cnt-alt-tag">
-                    Selected Focus · {activeTrack}
+                    Selected Focus · {currentTrack.code} — {currentTrack.title}
                   </span>
                   <h2 id="cnt-desk-heading">Send a note</h2>
                 </div>
                 <p className="muted">
-                  Share dates, context, or goals—clear details help us respond
-                  faster.
+                  Share dates, context, or goals—enquiries route to{" "}
+                  <a href={`mailto:${targetEmail}`}>{targetEmail}</a>.
                 </p>
               </div>
 
@@ -182,7 +197,16 @@ export default function Contact() {
                 kind="contact"
                 fields={contactFields}
                 button="Send message"
+                recipientEmail={targetEmail}
+                focus={currentTrack.title}
               />
+
+              <div className="cnt-alt-mail-fallback">
+                <span>Prefer your email client?</span>
+                <a href={directMailHref}>
+                  Email {targetEmail} directly →
+                </a>
+              </div>
             </div>
           </ScrollRevealItem>
 
@@ -194,13 +218,7 @@ export default function Contact() {
 
                 <div className="cnt-alt-detail-item">
                   <span>Email</span>
-                  {siteInfo.email ? (
-                    <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-                  ) : (
-                    <p className="muted">
-                      Approved email address to be added in lib/content.ts.
-                    </p>
-                  )}
+                  <a href={`mailto:${targetEmail}`}>{targetEmail}</a>
                 </div>
 
                 {siteInfo.phone && (

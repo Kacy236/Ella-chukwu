@@ -1,8 +1,73 @@
 import Link from "next/link";
 import Image from "next/image";
-import { site, services, organisations, mediaFeatures, products } from "@/lib/content";
-import { Cta } from "@/components/Parts";
+import { site, organisations, mediaFeatures, products } from "@/lib/content";
+import { Cta, Empty } from "@/components/Parts";
 import CountUpStat from "@/components/CountUpStat";
+
+const kitExpertise = [
+  {
+    num: "01",
+    title: "Business Strategy & Enterprise Development",
+    text: "Helping entrepreneurs and business leaders translate business ideas into structured, viable and sustainable enterprises.",
+  },
+  {
+    num: "02",
+    title: "Business Operations & Systems Development",
+    text: "Developing the operational foundations that enable businesses to function efficiently, maintain consistency and scale sustainably.",
+  },
+  {
+    num: "03",
+    title: "Events, Entertainment & Hospitality",
+    text: "Bringing strategic and operational perspectives to the business of events, entertainment and hospitality.",
+  },
+  {
+    num: "04",
+    title: "Leadership & Organisational Development",
+    text: "Helping business owners and organisational leaders build teams, structures and management systems that support effective execution.",
+  },
+];
+
+const signatureTalks = [
+  {
+    code: "01",
+    title: "Beyond the Idea: Building Businesses That Actually Work",
+    summary:
+      "The transition from entrepreneurial ambition to structured business execution.",
+  },
+  {
+    code: "02",
+    title: "The Business Behind the Business: Why Systems Matter",
+    summary:
+      "The importance of business systems, processes and operational structures in creating efficient and sustainable organisations.",
+  },
+  {
+    code: "03",
+    title: "From Chaos to Control: Mastering Business Operations",
+    summary:
+      "How business leaders can identify inefficiencies, strengthen internal processes and develop operational structures that improve organisational performance.",
+  },
+  {
+    code: "04",
+    title: "The Founder Must Evolve: Moving from Doing Everything to Leading a Business",
+    summary:
+      "The transition from being deeply involved in every business activity to becoming a leader who builds systems, empowers people and drives strategic growth.",
+  },
+];
+
+const speakingPillars = [
+  {
+    label: "Strategic & Insightful",
+    text: "Connects business ideas to the bigger picture of sustainable growth.",
+  },
+  {
+    label: "Practical & Experience-Driven",
+    text: "Transforms real-world business experience into actionable insights.",
+  },
+  {
+    label: "Thought-Provoking & Action-Oriented",
+    text: "Challenges perspectives and inspires meaningful action.",
+  },
+];
 
 const chapters = [
   {
@@ -90,55 +155,60 @@ const galleryFrames = [
 export default function Home() {
   return (
     <>
-      <section className="hero home-hero" aria-labelledby="home-hero-heading">
-        <div className="wrap home-hero-grid">
-          <div className="home-hero-copy">
-            <span className="home-hero-kicker">Operations · Events · Venues · Systems</span>
-            <h1 id="home-hero-heading">{site.name}</h1>
+      <section className="hero home-hero-kit" aria-labelledby="home-hero-heading">
+        <div className="wrap home-hero-kit-grid">
+          <div className="home-hero-kit-copy">
+            <span className="home-hero-kit-eyebrow">
+              Practising Since 2007 · 15+ Years Experience
+            </span>
 
-            <ul className="home-hero-roles" aria-label="Roles and specialisations">
+            <h1 id="home-hero-heading" className="home-hero-kit-name">
+              {site.name}
+            </h1>
+
+            <p className="home-hero-kit-mantra">
+              Build with structure. Lead with strategy. Grow with systems.
+            </p>
+
+            <p className="tag home-hero-kit-tag">{site.tagline}</p>
+
+            <ul className="home-hero-kit-roles" aria-label="Core roles">
               {site.titles.map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
 
-            <p className="tag home-hero-tag">{site.tagline}</p>
-
-            <div className="btns home-hero-btns">
-              <Link className="btn solid" href="/about">About Ella</Link>
-              <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+            <div className="btns home-hero-kit-actions">
+              <Link className="btn solid" href="/about">
+                About Ella
+              </Link>
+              <Link className="btn ghost" href="/speaking#book">
+                Invite Ella to speak
+              </Link>
             </div>
-
-            <dl className="home-hero-strip">
-              <div>
-                <dt>Experience</dt>
-                <dd>15+ Years</dd>
-              </div>
-              <div>
-                <dt>Principal Consultant</dt>
-                <dd>A2Z Events</dd>
-              </div>
-              <div>
-                <dt>Managing Partner</dt>
-                <dd>Future Now Innovations</dd>
-              </div>
-            </dl>
           </div>
 
-          <div className="home-hero-visual">
-            <div className="portrait home-hero-portrait">
+          <div className="home-hero-kit-visual">
+            <div className="portrait home-hero-kit-portrait">
               <Image
-                src="/images/img1.jpg"
-                alt="Professional portrait of Ella Chuku"
+                src="/images/hero.jpg"
+                alt={`Portrait of ${site.name}`}
                 fill
                 priority
-                sizes="(max-width: 860px) 100vw, 42vw"
-                className="home-hero-img"
+                sizes="(max-width: 920px) 100vw, 40vw"
+                className="home-hero-kit-img"
                 style={{ objectFit: "cover", objectPosition: "center top" }}
               />
-              <div className="home-hero-caption">
-                <span>{site.name}</span>
-                <small>Strategy, Operations &amp; Execution</small>
+            </div>
+
+            <div className="home-hero-kit-card">
+              <div>
+                <span>Principal Consultant</span>
+                <strong>A2Z Events (All To Zilch Events)</strong>
+              </div>
+              <div>
+                <span>Managing Partner</span>
+                <strong>Future Now Innovations &amp; Concepts</strong>
               </div>
             </div>
           </div>
@@ -149,8 +219,8 @@ export default function Home() {
         <div className="wrap two">
           <h2>Building businesses requires more than ambition.</h2>
           <div>
-            <p>It requires structure, systems and the ability to execute.</p>
-            <p>Ella Chuku works with businesses and organisations to strengthen operations, develop effective systems and create the foundations for sustainable growth.</p>
+            <p>They require intentional structures, effective systems, strategic leadership and consistent execution.</p>
+            <p>Since 2007, Ella Chuku has helped entrepreneurs, business leaders and organisations identify operational gaps, establish effective systems and build enterprises designed not just to start, but to last.</p>
           </div>
         </div>
       </section>
@@ -169,10 +239,10 @@ export default function Home() {
           <div className="editorial-content">
             <h2>More than a title. A standard of execution.</h2>
             <p className="drop-cap">
-              Ella Chuku brings over fifteen years of hands-on leadership across business operations, events, entertainment and venue management — helping organisations turn complex ideas into disciplined, repeatable realities.
+              Ella Chuku brings over fifteen years of professional experience spanning business operations, enterprise development, hospitality and the events industry — helping organisations turn complex ideas into disciplined, repeatable realities.
             </p>
             <p>
-              As Principal Consultant at A2Z Events and Managing Partner at Future Now Innovations &amp; Concepts, she works closely with founders, institutions and executive teams to eliminate operational friction, build scalable frameworks and lead high-stakes projects from concept to delivery.
+              As Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts, she works closely with founders, business leaders and teams to strengthen organisational structures and support long-term growth.
             </p>
             <p className="editorial-sig">— {site.name}</p>
           </div>
@@ -182,13 +252,13 @@ export default function Home() {
       <section className="profile">
         <div className="wrap two alt">
           <ul className="facts">
-            <li>15+ years<small>Professional experience</small></li>
+            <li>Since 2007<small>15+ years professional experience</small></li>
             <li>Principal Consultant<small>A2Z Events (All To Zilch Events)</small></li>
             <li>Managing Partner<small>Future Now Innovations &amp; Concepts</small></li>
           </ul>
           <div>
             <h2>Professional profile</h2>
-            <p className="mt">Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist, with leadership across business operations, events, entertainment and venue management.</p>
+            <p className="mt">Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist, with leadership across business operations, enterprise development, hospitality and events.</p>
             <div className="btns"><Link className="btn solid" href="/about">Read Ella’s profile</Link></div>
           </div>
         </div>
@@ -196,10 +266,20 @@ export default function Home() {
 
       <section>
         <div className="wrap">
-          <h2>Areas of expertise</h2>
-          <div className="grid4">
-            {services.map((s) => (
-              <article className="svc" key={s.title}>
+          <div className="home-kit-head">
+            <div>
+              <span className="home-ledger-kicker">Where Experience Meets Strategy</span>
+              <h2>Areas of expertise</h2>
+            </div>
+            <p className="home-kit-sub">
+              Ella’s professional expertise spans four interconnected disciplines.
+            </p>
+          </div>
+
+          <div className="grid4 home-kit-grid4">
+            {kitExpertise.map((s) => (
+              <article className="svc home-kit-svc" key={s.title}>
+                <span className="home-kit-num">{s.num}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </article>
@@ -262,19 +342,49 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="ruled">
         <div className="wrap">
-          <h2>Organisations</h2>
-          <div className="cards">
-            {organisations.map((o) => (
-              <article className="card" key={o.name}>
-                <h3>{o.name}</h3>
-                <div className="role">{o.role}</div>
-                {o.description ? <p>{o.description}</p> : <p className="muted">Approved description to be added.</p>}
-                {o.href && <a href={o.href} target="_blank" rel="noopener noreferrer">Visit website</a>}
-              </article>
-            ))}
+          <div className="home-kit-head">
+            <div>
+              <span className="home-ledger-kicker">Leadership &amp; Practice</span>
+              <h2>Organisations</h2>
+            </div>
+            <Link className="btn ghost-dark" href="/about#organisations">
+              View leadership profile
+            </Link>
           </div>
+
+          {organisations.length === 0 ? (
+            <div className="cards">
+              <Empty title="No organisations listed yet">
+                Verified organisation profiles will appear here once added.
+              </Empty>
+            </div>
+          ) : (
+            <div className="cards">
+              {organisations.map((o, idx) => (
+                <article className="card" key={o.name}>
+                  <span className="home-kit-num">0{idx + 1}</span>
+                  <h3>{o.name}</h3>
+                  <div className="role">{o.role}</div>
+                  {o.description ? (
+                    <p>{o.description}</p>
+                  ) : (
+                    <p className="muted">
+                      Approved organisation overview and links pending from Ella’s team.
+                    </p>
+                  )}
+                  {o.href ? (
+                    <a href={o.href} target="_blank" rel="noopener noreferrer">
+                      Visit website →
+                    </a>
+                  ) : (
+                    <Link href="/contact">Enquire about {o.name} →</Link>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -303,11 +413,38 @@ export default function Home() {
       </section>
 
       <section className="speaking-band">
-        <div className="wrap two">
-          <h2>Ideas that bring structure to ambition.</h2>
-          <div>
-            <p>Ella shares practical insights on business structure, operational excellence, systems development and sustainable growth.</p>
-            <div className="btns"><Link className="btn solid" href="/speaking">Explore speaking</Link></div>
+        <div className="wrap">
+          <div className="two">
+            <div>
+              <span className="home-kit-speak-kicker">Keynotes &amp; Workshops</span>
+              <h2>Ideas that bring structure to ambition.</h2>
+            </div>
+            <div>
+              <p>Ella shares practical insights on business structure, operational excellence, systems development and sustainable growth — challenging conventional approaches so leaders build organisations designed to last.</p>
+              <div className="btns">
+                <Link className="btn solid" href="/speaking">Explore all topics</Link>
+                <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="home-kit-talks">
+            {signatureTalks.map((talk) => (
+              <article className="home-kit-talk-card" key={talk.code}>
+                <span>TOPIC {talk.code}</span>
+                <h3>{talk.title}</h3>
+                <p>{talk.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="home-kit-pillars">
+            {speakingPillars.map((p) => (
+              <div className="home-kit-pillar" key={p.label}>
+                <strong>{p.label}</strong>
+                <span>{p.text}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>

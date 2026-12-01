@@ -8,7 +8,7 @@ interface PageHeroProps {
   actions?: ReactNode;
   aside?: ReactNode;
   asideLabel?: string;
-  tone?: "forest" | "ink";
+  tone?: "forest" | "ink" | "light";
 }
 
 export default function PageHero({

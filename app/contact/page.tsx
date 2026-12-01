@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { site } from "@/lib/content";
 import EnquiryForm, { contactFields } from "@/components/EnquiryForm";
+import PageHero from "@/components/PageHero";
 
 const RECIPIENT_EMAIL = "ellastics@gmail.com ";
 
@@ -122,59 +123,45 @@ export default function Contact() {
 
   return (
     <>
-      <section className="cnt-alt-masthead" aria-labelledby="cnt-alt-heading">
-        <div className="wrap cnt-alt-masthead-grid">
-          <div className="cnt-alt-masthead-left">
-            <div className="cnt-alt-eyebrow">
-              <span>Direct Desk</span>
-              <span className="cnt-alt-dot" aria-hidden="true" />
-              <span>Enquiries &amp; Bookings</span>
-            </div>
-
-            <h1 id="cnt-alt-heading">
-              Let’s start a <span>real</span> conversation.
-            </h1>
-
-            <p className="cnt-alt-lead">
-              Whether you are planning an event, strengthening business
-              operations, inviting Ella to speak, or reaching out for press and
-              collaborations, start here or email{" "}
-              <a href={`mailto:${targetEmail}`}>{targetEmail}</a>.
-            </p>
-          </div>
-
-          <div className="cnt-alt-masthead-right">
-            <span className="cnt-alt-pick-label">Select an enquiry focus</span>
-            <div className="cnt-alt-track-grid" role="group" aria-label="Enquiry focus">
-              {enquiryTracks.map((track) => {
-                const isSelected = activeTrack === track.code;
-                return (
-                  <button
-                    key={track.id}
-                    type="button"
-                    onClick={() => setActiveTrack(track.code)}
-                    className={`cnt-alt-track-pill ${isSelected ? "is-selected" : ""}`}
-                    aria-pressed={isSelected}
-                  >
-                    <span className="cnt-alt-track-code">{track.code}</span>
-                    <strong>{track.title}</strong>
-                    <small>{track.note}</small>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="cnt-alt-quick-row">
-              <a className="cnt-alt-anchor-btn" href="#message-desk">
-                Jump to message form ↓
-              </a>
-              <Link className="cnt-alt-secondary-link" href="/speaking#book">
-                Dedicated speaking form →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+  id="cnt-hero"
+  kicker="Direct desk · Enquiries & bookings"
+  title={<>Let’s start a <em>real</em> conversation.</>}
+  lead={
+    <>
+      Whether you are planning an event, strengthening business operations, inviting Ella to speak, or reaching out for press and collaborations, start here or email{" "}
+      <a href={`mailto:${targetEmail}`}>{targetEmail}</a>.
+    </>
+  }
+  asideLabel="Enquiry focus"
+  aside={
+    <>
+      <span className="cnt-alt-pick-label">Select an enquiry focus</span>
+      <div className="cnt-alt-track-grid" role="group" aria-label="Enquiry focus">
+        {enquiryTracks.map((track) => {
+          const isSelected = activeTrack === track.code;
+          return (
+            <button
+              key={track.id}
+              type="button"
+              onClick={() => setActiveTrack(track.code)}
+              className={`cnt-alt-track-pill ${isSelected ? "is-selected" : ""}`}
+              aria-pressed={isSelected}
+            >
+              <span className="cnt-alt-track-code">{track.code}</span>
+              <strong>{track.title}</strong>
+              <small>{track.note}</small>
+            </button>
+          );
+        })}
+      </div>
+      <div className="cnt-alt-quick-row">
+        <a className="cnt-alt-anchor-btn" href="#message-desk">Jump to message form ↓</a>
+        <Link className="cnt-alt-secondary-link" href="/speaking#book">Dedicated speaking form →</Link>
+      </div>
+    </>
+  }
+/>
 
       <section id="message-desk" className="cnt-alt-workspace" aria-labelledby="cnt-desk-heading">
         <div className="wrap cnt-alt-workspace-grid">

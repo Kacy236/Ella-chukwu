@@ -3102,4 +3102,132 @@ h1,h2,h3{font-weight:400}
   .pg-hero h1{max-width:none}
   .pg-photo{max-width:420px}
 }
+/* ===== Motion ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
 
+/* Kicker rule (also used by the reveal below) */
+.home-ledger-kicker{display:inline-flex;align-items:center;gap:12px}
+.home-ledger-kicker::before{content:"";width:28px;height:2px;background:var(--terra)}
+.home-press-band .home-ledger-kicker::before{background:var(--sand)}
+
+/* --- Hero entrance (plays on load, no JS) --- */
+@keyframes rise{from{opacity:0;translate:0 32px}to{opacity:1;translate:0 0}}
+@keyframes lift{from{translate:0 110%}to{translate:0 0}}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{scale:1.14}to{scale:1}}
+@keyframes draw{from{width:0}to{width:28px}}
+
+.hero-mask{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero-mask-inner{display:block;animation:lift 1.1s var(--ease-out) .3s both}
+
+.home-hero-kit-eyebrow{animation:rise .8s var(--ease-out) .1s both}
+.home-hero-kit-eyebrow::before{animation:draw .9s var(--ease-out) .35s both}
+.home-hero-kit-mantra{animation:rise 1s var(--ease-out) .65s both}
+.home-hero-kit-actions{animation:rise 1s var(--ease-out) .85s both}
+.home-hero-kit-portrait{animation:wipe 1.3s var(--ease-out) .2s both}
+.home-hero-kit-img{animation:settle 2.2s var(--ease-out) .2s both}
+.home-hero-kit-card{animation:rise 1s var(--ease-out) 1s both}
+
+/* --- Scroll reveal --- */
+/* Image reveal: fade + slow settle. No clip-path, so it can never get stuck hidden. */
+.reveal.reveal--image{
+  opacity:0;
+  translate:0 0;
+  transition:opacity 1s var(--ease-out) calc(var(--i,0) * var(--step,90ms));
+}
+.reveal.reveal--image.is-in{opacity:1}
+.reveal--image img{
+  scale:1.12;
+  transition:scale 1.8s var(--ease-out) calc(var(--i,0) * var(--step,90ms)), transform .45s var(--ease-out);
+}
+.reveal--image.is-in img{scale:1}
+
+/* Kicker rule draws in with its section */
+.reveal .home-ledger-kicker::before,
+.reveal .home-kit-speak-kicker::before{
+  width:0;transition:width 1s var(--ease-out) .25s;
+}
+.reveal.is-in .home-ledger-kicker::before,
+.reveal.is-in .home-kit-speak-kicker::before{width:28px}
+
+/* Cards wrapped for reveal still fill the grid row */
+.cards>.reveal>.card{height:100%}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion:reduce){
+  .hero-mask-inner,.home-hero-kit-eyebrow,.home-hero-kit-eyebrow::before,
+  .home-hero-kit-mantra,.home-hero-kit-actions,.home-hero-kit-portrait,
+  .home-hero-kit-img,.home-hero-kit-card{animation:none!important}
+  .reveal,.reveal.reveal--image{opacity:1;translate:none;clip-path:none}
+  .reveal--image img{scale:1}
+  .reveal .home-ledger-kicker::before,.reveal .home-kit-speak-kicker::before{width:28px}
+}
+/* ===== Home organisations ===== */
+.org-lead{margin:14px 0 0;max-width:52ch;color:var(--muted);font-size:1rem;line-height:1.7}
+.org-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;margin-top:8px;
+}
+.org-panel{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--band);border:1px solid var(--line);padding:36px 32px;
+}
+.org-panel h3{font-size:clamp(1.55rem,2.4vw,2rem);margin-top:4px}
+.org-role{
+  font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--text);
+}
+.org-tagline{
+  margin:6px 0 0;font-family:var(--serif),Georgia,serif;
+  font-size:1.2rem;line-height:1.35;color:var(--text);max-width:none;
+}
+.org-text{margin:0;font-size:.97rem;line-height:1.72;color:var(--muted);max-width:none}
+.org-chips{margin:12px 0 0}
+.org-ella{margin:14px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.org-ella dt{
+  font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px;
+}
+.org-ella dd{margin:0;font-size:.96rem;line-height:1.65;color:var(--text)}
+.org-link{margin-top:auto;padding-top:20px}
+.org-link a{
+  font-size:.76rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;color:var(--text);padding-bottom:4px;
+  border-bottom:1px solid var(--terra);
+}
+.org-link a:hover{border-bottom-width:2px}
+
+@media(max-width:860px){
+  .org-grid{grid-template-columns:1fr}
+  .org-panel{padding:28px 22px}
+}
+/* ===== Light hero (Contact) ===== */
+.pg-hero--light{
+  background:var(--sand);color:var(--ink);
+  border-bottom:2px solid var(--ink);
+}
+.pg-hero--light::before{color:rgba(20,18,16,.05)}
+.pg-hero--light .pg-hero-kicker{color:var(--ink)}
+.pg-hero--light .pg-hero-kicker::after{background:rgba(20,18,16,.2)}
+.pg-hero--light h1,.pg-hero--light h1 em{color:var(--ink)}
+.pg-hero--light .pg-hero-lead{color:var(--muted)}
+.pg-hero--light .pg-hero-lead a{color:var(--ink)}
+
+/* Buttons: Ink on Sand */
+.pg-hero--light .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.pg-hero--light .btn.solid:hover{box-shadow:4px 4px 0 var(--terra)}
+.pg-hero--light .btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+
+/* Enquiry picker on light */
+.pg-hero--light .cnt-alt-pick-label{color:var(--muted)}
+.pg-hero--light .cnt-alt-track-pill{
+  background:transparent;color:var(--ink);border-color:rgba(20,18,16,.25);
+}
+.pg-hero--light .cnt-alt-track-pill:hover{border-color:var(--ink)}
+.pg-hero--light .cnt-alt-track-pill.is-selected{
+  background:var(--ink);color:var(--sand);border-color:var(--ink);
+  box-shadow:5px 5px 0 var(--terra);
+}
+.pg-hero--light .cnt-alt-quick-row{border-top-color:rgba(20,18,16,.18)}
+.pg-hero--light .cnt-alt-anchor-btn,
+.pg-hero--light .cnt-alt-secondary-link{color:var(--ink)}

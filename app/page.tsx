@@ -3,6 +3,7 @@ import Image from "next/image";
 import { site, organisations, mediaFeatures, products } from "@/lib/content";
 import { Cta } from "@/components/Parts";
 import CountUpStat from "@/components/CountUpStat";
+import Reveal from "@/components/Reveal";
 
 const expertise = [
   { num: "01", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
@@ -39,61 +40,83 @@ const talks = [
   "The Founder Must Evolve: From Doing Everything to Leading a Business",
 ];
 
+const orgProfiles = [
+  {
+    key: "A2Z",
+    name: "A2Z Events (All To Zilch Events)",
+    role: "Principal Consultant",
+    tagline: "Events, entertainment & hospitality consulting",
+    text: "Strategic and operational perspectives on the business of events, entertainment and hospitality, with a focus on the systems, management structures and customer experiences that keep events and venues running well.",
+    focus: ["Production planning", "Run-of-show discipline", "Vendor & timeline control", "Venue readiness"],
+    ella: "Leads strategic and operational consulting across events, entertainment and hospitality.",
+  },
+  {
+    key: "Future Now",
+    name: "Future Now Innovations & Concepts",
+    role: "Managing Partner",
+    tagline: "Strategic leadership & sustainable business development",
+    text: "Where Ella’s commitment to strategic thinking, operational efficiency and sustainable business development comes together, helping leaders build enterprises designed not just to start, but to last.",
+    focus: ["Strategic thinking", "Operational efficiency", "Sustainable growth"],
+    ella: "Drives strategic leadership and guides organisations toward structure that lasts.",
+  },
+];
+
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      {/* Hero */}
-<section className="hero home-hero-kit" aria-labelledby="home-hero-heading">
-  <div className="wrap home-hero-kit-grid">
-    <div className="home-hero-kit-copy">
-      <span className="home-hero-kit-eyebrow">Practising Since 2007</span>
+      <section className="hero home-hero-kit" aria-labelledby="home-hero-heading">
+        <div className="wrap home-hero-kit-grid">
+          <div className="home-hero-kit-copy">
+            <span className="home-hero-kit-eyebrow">Practising Since 2007</span>
 
-      <h1 id="home-hero-heading" className="home-hero-kit-name">
-        {site.name}
-      </h1>
+            <h1 id="home-hero-heading" className="home-hero-kit-name">
+              <span className="hero-mask">
+                <span className="hero-mask-inner">{site.name}</span>
+              </span>
+            </h1>
 
-      <p className="home-hero-kit-mantra">
-        Build with structure. Lead with strategy. Grow with systems.
-      </p>
+            <p className="home-hero-kit-mantra">
+              Build with structure. Lead with strategy. Grow with systems.
+            </p>
 
-      <div className="btns home-hero-kit-actions">
-        <Link className="btn solid" href="/about">About Ella</Link>
-        <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
-      </div>
-    </div>
+            <div className="btns home-hero-kit-actions">
+              <Link className="btn solid" href="/about">About Ella</Link>
+              <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+            </div>
+          </div>
 
-    <div className="home-hero-kit-visual">
-      <div className="portrait home-hero-kit-portrait">
-        <Image
-          src="/images/hero.jpg"
-          alt={`Portrait of ${site.name}`}
-          fill
-          priority
-          sizes="(max-width: 920px) 100vw, 40vw"
-          className="home-hero-kit-img"
-          style={{ objectFit: "cover", objectPosition: "center top" }}
-        />
-      </div>
+          <div className="home-hero-kit-visual">
+            <div className="portrait home-hero-kit-portrait">
+              <Image
+                src="/images/hero.jpg"
+                alt={`Portrait of ${site.name}`}
+                fill
+                priority
+                sizes="(max-width: 920px) 100vw, 40vw"
+                className="home-hero-kit-img"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+              />
+            </div>
 
-      <div className="home-hero-kit-card">
-        <div>
-          <span>Principal Consultant</span>
-          <strong>A2Z Events</strong>
+            <div className="home-hero-kit-card">
+              <div>
+                <span>Principal Consultant</span>
+                <strong>A2Z Events</strong>
+              </div>
+              <div>
+                <span>Managing Partner</span>
+                <strong>Future Now Innovations &amp; Concepts</strong>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <span>Managing Partner</span>
-          <strong>Future Now Innovations &amp; Concepts</strong>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      </section>
 
       {/* Intro + story */}
       <section className="editorial-story">
         <div className="wrap editorial-grid">
-          <div className="editorial-media">
+          <Reveal variant="image" className="editorial-media">
             <Image
               src="/images/img2.jpg"
               alt="Ella Chuku — Business Operations Strategist and Consultant"
@@ -101,35 +124,38 @@ export default function Home() {
               sizes="(max-width: 900px) 100vw, 42vw"
               style={{ objectFit: "cover", objectPosition: "center top" }}
             />
-          </div>
-          <div className="editorial-content">
+          </Reveal>
+          <Reveal className="editorial-content" index={1}>
             <h2>Building businesses requires more than ambition.</h2>
             <p className="drop-cap">
-              Since 2007, Ella Chuku has helped entrepreneurs and organisations identify operational gaps, establish effective systems and build enterprises designed not just to start, but to last.
+              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.
+            </p>
+            <p>
+              Since 2007, she has helped businesses move beyond ideas into structured, sustainable and efficiently managed enterprises as Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
             </p>
             <div className="btns">
               <Link className="btn solid" href="/about">Read Ella’s profile</Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Expertise */}
       <section>
         <div className="wrap">
-          <div className="home-kit-head">
+          <Reveal className="home-kit-head">
             <div>
               <span className="home-ledger-kicker">Where Experience Meets Strategy</span>
               <h2>Areas of expertise</h2>
             </div>
-          </div>
+          </Reveal>
           <div className="grid4 home-kit-grid4">
-            {expertise.map((s) => (
-              <article className="svc home-kit-svc" key={s.title}>
+            {expertise.map((s, i) => (
+              <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
                 <span className="home-kit-num">{s.num}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -138,28 +164,30 @@ export default function Home() {
       {/* Chapters */}
       <section className="chapters-band ruled">
         <div className="wrap">
-          <div className="chapters-head">
+          <Reveal className="chapters-head">
             <h2>One career, multiple disciplines of impact.</h2>
-          </div>
+          </Reveal>
           <div className="chapters-grid">
-            {chapters.map((ch) => (
+            {chapters.map((ch, i) => (
               <article className="chapter-item" key={ch.title}>
-                <Link className="chapter-media" href={ch.href} aria-label={`${ch.number} ${ch.title} — ${ch.kicker}`}>
-                  <Image
-                    src={ch.image}
-                    alt={ch.alt}
-                    fill
-                    sizes="(max-width: 860px) 100vw, 50vw"
-                    className="chapter-img"
-                    style={{ objectFit: "cover", objectPosition: "center top" }}
-                  />
-                  <span className="chapter-card-num" aria-hidden="true">{ch.number}</span>
-                </Link>
-                <div className="chapter-body">
+                <Reveal variant="image" index={i % 2}>
+                  <Link className="chapter-media" href={ch.href} aria-label={`${ch.number} ${ch.title} — ${ch.kicker}`}>
+                    <Image
+                      src={ch.image}
+                      alt={ch.alt}
+                      fill
+                      sizes="(max-width: 860px) 100vw, 50vw"
+                      className="chapter-img"
+                      style={{ objectFit: "cover", objectPosition: "center top" }}
+                    />
+                    <span className="chapter-card-num" aria-hidden="true">{ch.number}</span>
+                  </Link>
+                </Reveal>
+                <Reveal className="chapter-body" index={(i % 2) + 1}>
                   <h3><Link className="chapter-title-link" href={ch.href}>{ch.title}</Link></h3>
                   <div className="chapter-kicker">{ch.kicker}</div>
                   <p className="chapter-summary">{ch.summary}</p>
-                </div>
+                </Reveal>
               </article>
             ))}
           </div>
@@ -170,7 +198,7 @@ export default function Home() {
       <section className="by-numbers ruled">
         <div className="wrap">
           <p className="by-num-kicker">By the numbers</p>
-          <div className="by-num-grid">
+          <Reveal variant="fade" className="by-num-grid">
             {stats.map((st) => (
               <CountUpStat
                 key={st.label}
@@ -180,47 +208,77 @@ export default function Home() {
                 duration={st.duration}
               />
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Organisations (only if there's data) */}
-      {organisations.length > 0 && (
-        <section className="ruled">
-          <div className="wrap">
-            <div className="home-kit-head">
-              <div>
-                <span className="home-ledger-kicker">Leadership &amp; Practice</span>
-                <h2>Organisations</h2>
-              </div>
-              <Link className="btn ghost-dark" href="/about#organisations">View leadership profile</Link>
-            </div>
-            <div className="cards">
-              {organisations.map((o) => (
-                <article className="card" key={o.name}>
-                  <h3>{o.name}</h3>
-                  <div className="role">{o.role}</div>
-                  {o.description && <p>{o.description}</p>}
-                  {o.href && (
-                    <a href={o.href} target="_blank" rel="noopener noreferrer">Visit website →</a>
-                  )}
-                </article>
+      {/* Organisations */}
+<section className="ruled">
+  <div className="wrap">
+    <Reveal className="home-kit-head">
+      <div>
+        <span className="home-ledger-kicker">Leadership &amp; Practice</span>
+        <h2>Organisations</h2>
+        <p className="org-lead">
+          Two practices, one standard of execution: structure, strategy and systems applied across events, hospitality and enterprise.
+        </p>
+      </div>
+      <Link className="btn ghost-dark" href="/about#organisations">View leadership profile</Link>
+    </Reveal>
+
+    <div className="org-grid">
+      {orgProfiles.map((o, i) => {
+        const href = organisations.find((x) => x.name.includes(o.key))?.href;
+        return (
+          <Reveal as="article" className="org-panel" key={o.name} index={i}>
+            <span className="home-kit-num">{o.num}</span>
+            <h3>{o.name}</h3>
+            <div className="org-role">{o.role}</div>
+            <p className="org-tagline">{o.tagline}</p>
+            <p className="org-text">{o.text}</p>
+
+            <ul className="chips org-chips" aria-label={`${o.name} focus areas`}>
+              {o.focus.map((f) => (
+                <li key={f}>{f}</li>
               ))}
+            </ul>
+
+            <dl className="org-ella">
+              <dt>Ella’s role</dt>
+              <dd>{o.ella}</dd>
+            </dl>
+
+            <div className="org-link">
+              {href ? (
+                <a href={href} target="_blank" rel="noopener noreferrer">Visit website →</a>
+              ) : (
+                <Link href="/contact">Enquire about {o.key} →</Link>
+              )}
             </div>
-          </div>
-        </section>
-      )}
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
       {/* Portrait gallery */}
       <section className="portrait-gallery ruled">
         <div className="wrap">
-          <div className="gallery-head">
+          <Reveal className="gallery-head">
             <h2>The Portrait Gallery</h2>
             <span className="gallery-label">Selected frames</span>
-          </div>
+          </Reveal>
           <div className="gallery-mosaic">
-            {galleryFrames.map((frame) => (
-              <figure className={`gallery-frame gallery-${frame.slot}`} key={frame.slot}>
+            {galleryFrames.map((frame, i) => (
+              <Reveal
+                as="figure"
+                variant="image"
+                className={`gallery-frame gallery-${frame.slot}`}
+                key={frame.slot}
+                index={i}
+                step={110}
+              >
                 <Image
                   src={frame.src}
                   alt={frame.alt}
@@ -229,7 +287,7 @@ export default function Home() {
                   className="gallery-img"
                   style={{ objectFit: "cover", objectPosition: frame.position }}
                 />
-              </figure>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -239,24 +297,24 @@ export default function Home() {
       <section className="speaking-band">
         <div className="wrap">
           <div className="two">
-            <div>
+            <Reveal>
               <span className="home-kit-speak-kicker">Keynotes &amp; Workshops</span>
               <h2>Ideas that bring structure to ambition.</h2>
-            </div>
-            <div>
+            </Reveal>
+            <Reveal index={1}>
               <p>Practical insights on business structure, operational excellence and sustainable growth.</p>
               <div className="btns">
                 <Link className="btn solid" href="/speaking">Explore all topics</Link>
                 <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
               </div>
-            </div>
+            </Reveal>
           </div>
           <div className="home-kit-talks">
             {talks.map((t, i) => (
-              <article className="home-kit-talk-card" key={t}>
+              <Reveal as="article" className="home-kit-talk-card" key={t} index={i % 2} step={110}>
                 <span>TOPIC 0{i + 1}</span>
                 <h3>{t}</h3>
-              </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -266,19 +324,27 @@ export default function Home() {
       {mediaFeatures.length > 0 && (
         <section className="home-press-band">
           <div className="wrap">
-            <div className="home-ledger-top">
+            <Reveal className="home-ledger-top">
               <div>
                 <span className="home-ledger-kicker">Press &amp; Perspectives</span>
                 <h2>Media &amp; insights</h2>
               </div>
               <Link className="btn ghost-dark" href="/media">View all</Link>
-            </div>
+            </Reveal>
             <div className="cards">
-              {mediaFeatures.slice(0, 3).map((m) => (
-                <a className="card" key={m.href} href={m.href} target="_blank" rel="noopener noreferrer">
+              {mediaFeatures.slice(0, 3).map((m, i) => (
+                <Reveal
+                  as="a"
+                  className="card"
+                  key={m.href}
+                  index={i}
+                  href={m.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <div className="role">{m.platform}</div>
                   <h3>{m.title}</h3>
-                </a>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -289,20 +355,22 @@ export default function Home() {
       {products.length > 0 && (
         <section className="ruled home-ledger-band">
           <div className="wrap">
-            <div className="home-ledger-top">
+            <Reveal className="home-ledger-top">
               <div>
                 <span className="home-ledger-kicker">Publications &amp; Tools</span>
                 <h2>Books &amp; resources</h2>
               </div>
               <Link className="btn ghost-dark" href="/books">Visit the store</Link>
-            </div>
+            </Reveal>
             <div className="cards">
-              {products.slice(0, 3).map((p) => (
-                <Link className="card" key={p.slug} href={`/books/${p.slug}`}>
-                  <h3>{p.name}</h3>
-                  <p>{p.description}</p>
-                  <span className="role">{p.price}</span>
-                </Link>
+              {products.slice(0, 3).map((p, i) => (
+                <Reveal key={p.slug} index={i}>
+                  <Link className="card" href={`/books/${p.slug}`}>
+                    <h3>{p.name}</h3>
+                    <p>{p.description}</p>
+                    <span className="role">{p.price}</span>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>

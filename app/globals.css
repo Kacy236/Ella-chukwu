@@ -7,9 +7,7 @@
   --pill-bg:#141210; --pill-fg:#F4EEE4;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){
-  :root{--paper:#1c1916;--band:#2a2520;--text:#EFE7DA;--muted:#b3a899;--line:rgba(239,231,218,.2)}
-}
+
 *{box-sizing:border-box}
 html{scroll-padding-top:calc(var(--header-h) + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--text);font:400 17px/1.65 var(--sans),system-ui,sans-serif}
@@ -2839,9 +2837,269 @@ body{
     padding-top: 92px;
   }
 }
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
   .reveal-stagger{opacity:1;transform:none;will-change:auto}
+}
+/* ===== Lagos Terracotta alignment ===== */
+
+/* 1. Tokens: palette colours only (the --band tint is a 5% mix of Ink into Sand) */
+:root{
+  --paper:var(--sand);
+  --band:color-mix(in srgb,var(--ink) 5%,var(--sand));
+  --muted:color-mix(in srgb,var(--ink) 70%,var(--sand));
+  --header-bg:rgba(233,223,208,.9);
+  --header-solid:var(--sand);
+  --pill-fg:var(--sand);
+}
+
+/* 2. Headlines: Athena is Regular only */
+h1,h2,h3{font-weight:400}
+
+/* 3. Small labels are never terracotta. Use Ink/Sand text with a terracotta rule. */
+.home-ledger-kicker,.section-kicker,.chapter-kicker,.by-num-kicker,
+.gallery-label,.role{color:var(--text)}
+
+.home-hero-kit-eyebrow,.home-kit-speak-kicker,.home-kit-talk-card span,
+.home-hero-kit-card span,.site-footer h4,.ftr-v4 h4,.ftr-clean h4{
+  color:rgba(233,223,208,.8);
+}
+.home-hero-kit-eyebrow,.home-kit-speak-kicker{
+  display:inline-flex;align-items:center;gap:12px;color:var(--sand);
+}
+.home-hero-kit-eyebrow::before,.home-kit-speak-kicker::before{
+  content:"";width:28px;height:2px;background:var(--terra);
+}
+
+/* 4. Terracotta numerals: large Athena, as in the speaker kit */
+.home-kit-num{
+  font-family:var(--serif),Georgia,serif;
+  font-size:2.75rem;line-height:1;letter-spacing:0;font-weight:400;
+  color:var(--terra);
+}
+.chapter-card-num,.home-ledger-idx{color:var(--sand)}
+.home-ledger-idx{color:var(--terra);font-size:1.8rem}
+
+/* 5. Hero: Forest into Ink */
+.home-hero-kit{background:linear-gradient(135deg,var(--forest) 0%,var(--ink) 100%)}
+.home-hero-kit-mantra{color:var(--sand)}
+.home-hero-kit-tag{color:rgba(233,223,208,.88)}
+
+/* 6. Buttons: Ink on Sand, inverted on dark. Terracotta appears as the hover offset. */
+.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--terra)}
+.home-hero-kit .btn.solid,.speaking-band .btn.solid{
+  background:var(--sand);border-color:var(--sand);color:var(--ink);
+}
+.home-hero-kit .btn.solid:hover,.speaking-band .btn.solid:hover{
+  background:var(--sand);border-color:var(--sand);box-shadow:4px 4px 0 var(--terra);
+}
+.btn.ghost:hover{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+
+/* Header pill over the dark hero */
+.site-header.overlay:not(.scrolled):not(.menu-open){--pill-bg:var(--sand);--pill-fg:var(--ink)}
+.site-header.overlay:not(.scrolled):not(.menu-open) .pill:hover{background:var(--terra);color:var(--sand)}
+
+/* 7. CTA on terracotta: Sand, large type only (44px minimum) */
+.cta{color:var(--sand)}
+.cta h2{font-size:clamp(2.75rem,5vw,4rem)}
+.cta .btn.solid{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.cta .btn.solid:hover{box-shadow:4px 4px 0 var(--sand)}
+.home-press-band{background:var(--terra);color:var(--sand)}
+.home-press-band h2{font-size:clamp(2.75rem,5vw,3.6rem)}
+.home-press-band .home-ledger-top{border-bottom-color:rgba(233,223,208,.35)}
+.home-press-band .home-ledger-kicker{color:var(--sand)}
+.home-press-band .btn.ghost-dark:hover{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.home-press-band .card{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.home-press-band .card .role{color:rgba(233,223,208,.7)}
+/* ===== Inner pages: Lagos Terracotta alignment ===== */
+
+/* A. Heroes: Forest into Ink (guide: "for covers and backgrounds") */
+.about-hero,.exp-hero,.spk-hero,.med-hero,.bks-hero,.cnt-hero{
+  background:linear-gradient(135deg,var(--forest) 0%,var(--ink) 100%);
+}
+/* The guide lists Athena Regular only, so no faux italic. Underline in terracotta instead. */
+.about-hero h1 em,.exp-hero h1 em,.spk-hero h1 em,
+.med-hero h1 em,.bks-hero h1 em,.cnt-hero h1 em{
+  font-style:normal;color:var(--sand);
+  text-decoration:underline;text-decoration-color:var(--terra);
+  text-decoration-thickness:.07em;text-underline-offset:.14em;
+}
+
+/* B. Small text on dark: Sand, never terracotta or peach */
+.about-hero-kicker,.exp-hero-kicker,.med-hero-kicker,.bks-hero-kicker,.cnt-hero-kicker,
+.journey-section .section-kicker,
+.exp-hero-panel-label,.med-hero-panel-kicker,.bks-hero-panel-kicker,
+.spk-hero-card-kicker,.cnt-hero-panel-kicker,
+.cnt-alt-ledger-forest .cnt-alt-ledger-label,
+.titles,.spk-hero-titles{color:rgba(233,223,208,.8)}
+
+.exp-hero-index-num,.med-hero-links span:first-child,.spk-hero-highlights span,
+.bks-hero-stats span,.cnt-pathway-num,.journey-org{color:rgba(233,223,208,.72)}
+
+.exp-hero-index-arrow,.exp-hero-index-link:hover,.med-hero-links a:hover,
+.cnt-alt-social-list a:hover{color:var(--sand)}
+
+/* C. Small text on light: Ink, with a terracotta rule where it is a kicker */
+.section-kicker,.long-version-kicker,.bio-kicker,
+.cnt-alt-eyebrow,.cnt-alt-tag,.cnt-alt-ledger-label,.cnt-alt-track-code,.cnt-alt-anchor-btn,
+.cnt-meta-row dt,.bio-meta dt,.spk-style-label,.spk-track-code,.bks-track-code,
+.med-card-meta,.bks-product-cat,.spk-format-idx,.exp-jump-link span:first-child,
+.home-empty-tag,.chapter-link,.home-ledger-go,.role{color:var(--text)}
+
+.cnt-alt-track-pill.is-selected .cnt-alt-track-code{color:var(--sand)}
+
+.about-hero-kicker,.exp-hero-kicker,.med-hero-kicker,.bks-hero-kicker,.cnt-hero-kicker,
+.section-kicker,.long-version-kicker,.bio-kicker{
+  display:inline-flex;align-items:center;gap:12px;
+}
+.about-hero-kicker::before,.exp-hero-kicker::before,.med-hero-kicker::before,
+.bks-hero-kicker::before,.cnt-hero-kicker::before,
+.section-kicker::before,.long-version-kicker::before,.bio-kicker::before{
+  content:"";width:28px;height:2px;background:var(--terra);
+}
+
+/* D. Terracotta is for large numerals (44px+), as in the speaker kit */
+.exp-num,.lv-num,.exp-step-num,.philosophy-num,.spk-topic-num,.journey-index{
+  font-family:var(--serif),Georgia,serif;font-weight:400;
+  font-size:2.75rem;line-height:1;letter-spacing:-.01em;color:var(--terra);
+}
+.lv-num{font-size:clamp(2.75rem,4vw,3.5rem)}
+.spk-topic-row{grid-template-columns:88px minmax(0,1fr) auto}
+
+/* E. Hover and active states: no small terracotta text */
+.lv-link:hover,.spk-topic-cta:hover,.spk-topic-row:hover .spk-topic-cta,
+.cnt-meta-row a:hover,.cnt-alt-detail-item a:hover{color:var(--text)}
+.exp-jump-link:hover,.cnt-social-link:hover,.bks-filter-btn:hover{
+  color:var(--text);text-decoration:underline;
+  text-decoration-color:var(--terra);text-decoration-thickness:2px;text-underline-offset:5px;
+}
+.bks-filter-btn:hover{border-color:var(--ink)}
+.bks-filter-btn.is-active{background:var(--ink);border-color:var(--ink);color:var(--sand)}
+.site-header .dropdown a[aria-current="page"]{color:var(--header-text)}
+
+/* F. Forms */
+.form input,.form select,.form textarea{background:var(--band)}
+.form-note.err{color:var(--text);border-left:3px solid var(--terra);padding-left:12px}
+
+/* G. Contact masthead */
+.cnt-alt-masthead h1 span{font-style:normal;color:var(--text);border-bottom-color:var(--terra)}
+.cnt-alt-dot{background:var(--terra)}
+/* ===== Shared page hero ===== */
+.pg-hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  color:var(--sand);
+  padding:calc(var(--header-h) + 88px) 0 96px;
+  border-bottom:1px solid rgba(233,223,208,.14);
+  background:linear-gradient(135deg,var(--forest) 0%,var(--ink) 100%);
+}
+.pg-hero--ink{background:linear-gradient(160deg,var(--ink) 45%,var(--forest) 135%)}
+
+/* Blurred wordmark, as on the brand guide cover */
+.pg-hero::before{
+  content:"ELLA";content:"ELLA" / "";
+  position:absolute;z-index:-1;pointer-events:none;
+  right:-.04em;bottom:-.2em;
+  font-family:var(--serif),Georgia,serif;
+  font-size:clamp(9rem,26vw,24rem);line-height:1;letter-spacing:.02em;
+  color:rgba(233,223,208,.07);filter:blur(12px);
+}
+
+.pg-hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:64px;align-items:end;
+}
+.pg-hero-grid--single{grid-template-columns:minmax(0,860px)}
+
+/* Terracotta rule, label, then a hairline that runs to the column edge */
+.pg-hero-kicker{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(233,223,208,.8);
+}
+.pg-hero-kicker::before{content:"";width:28px;height:2px;background:var(--terra);flex:none}
+.pg-hero-kicker::after{content:"";flex:1;height:1px;background:rgba(233,223,208,.2)}
+
+.pg-hero h1{
+  font-size:clamp(2.75rem,6vw,5rem);line-height:1.05;letter-spacing:-.02em;
+  font-weight:400;color:var(--sand);max-width:16ch;
+}
+.pg-hero h1 em{
+  font-style:normal;color:var(--sand);
+  text-decoration:underline;text-decoration-color:var(--terra);
+  text-decoration-thickness:.07em;text-underline-offset:.14em;
+}
+.pg-hero-lead{margin:26px 0 0;max-width:52ch;font-size:1.08rem;line-height:1.7;color:rgba(233,223,208,.86)}
+.pg-hero-lead a{color:var(--sand);text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:3px}
+.pg-hero-actions{margin-top:34px}
+
+.pg-hero .btn.solid{background:var(--sand);border-color:var(--sand);color:var(--ink)}
+.pg-hero .btn.solid:hover{background:var(--sand);border-color:var(--sand);box-shadow:4px 4px 0 var(--terra)}
+
+.pg-hero-aside{min-width:0}
+
+/* Glass panel (matches the speaker kit contact page) */
+.pg-panel{
+  background:rgba(233,223,208,.06);border:1px solid rgba(233,223,208,.18);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:28px;
+}
+.pg-panel-top{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding-bottom:16px;border-bottom:1px solid rgba(233,223,208,.16);
+  font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(233,223,208,.8);
+}
+.pg-panel-top strong{
+  font-family:var(--serif),Georgia,serif;font-weight:400;font-size:1.15rem;
+  letter-spacing:0;text-transform:none;color:var(--sand);
+}
+.pg-panel-title{
+  font-family:var(--serif),Georgia,serif;font-size:clamp(1.55rem,2.4vw,2.05rem);
+  line-height:1.12;margin:20px 0 14px;color:var(--sand);
+}
+.pg-list,.pg-stats{list-style:none;margin:0;padding:0}
+.pg-list li+li,.pg-stats li+li{border-top:1px solid rgba(233,223,208,.14)}
+
+.pg-list a{
+  display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:12px;
+  padding:15px 2px;text-decoration:none;color:var(--sand);transition:padding-left .2s ease;
+}
+.pg-list a:hover{padding-left:8px}
+.pg-list a:hover .pg-list-title{text-decoration:underline;text-decoration-color:var(--terra);text-underline-offset:5px}
+.pg-list-num{font-size:.74rem;font-weight:500;letter-spacing:.14em;color:rgba(233,223,208,.72)}
+.pg-list-title{font-family:var(--serif),Georgia,serif;font-size:1.2rem;line-height:1.25}
+
+.pg-stats li{display:flex;flex-direction:column;gap:3px;padding:14px 0}
+.pg-stats span{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(233,223,208,.72)}
+.pg-stats strong{font-family:var(--serif),Georgia,serif;font-weight:400;font-size:1.2rem;color:var(--sand)}
+
+/* Portrait with hairline frame (About) */
+.pg-photo{
+  position:relative;margin:0;aspect-ratio:4/5;max-height:620px;overflow:hidden;
+  border:1px solid rgba(233,223,208,.2);background:var(--ink);
+}
+.pg-photo::after{content:"";position:absolute;inset:12px;border:1px solid rgba(233,223,208,.22);pointer-events:none}
+.pg-photo figcaption{
+  position:absolute;inset:auto 0 0 0;padding:28px 24px 20px;
+  background:linear-gradient(to top,rgba(20,18,16,.88),transparent);
+  font-size:.74rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--sand);
+}
+
+/* Contact: enquiry picker on a dark hero */
+.pg-hero .cnt-alt-pick-label{display:block;margin-bottom:14px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,223,208,.8)}
+.pg-hero .cnt-alt-track-pill{background:rgba(233,223,208,.06);color:var(--sand);border-color:rgba(233,223,208,.2)}
+.pg-hero .cnt-alt-track-pill:hover{border-color:var(--sand)}
+.pg-hero .cnt-alt-track-pill.is-selected{background:var(--sand);color:var(--ink);border-color:var(--sand);box-shadow:5px 5px 0 var(--terra)}
+.pg-hero .cnt-alt-track-code,.pg-hero .cnt-alt-track-pill.is-selected .cnt-alt-track-code{color:inherit;opacity:.72}
+.pg-hero .cnt-alt-quick-row{border-top-color:rgba(233,223,208,.18)}
+.pg-hero .cnt-alt-anchor-btn,.pg-hero .cnt-alt-secondary-link{color:var(--sand)}
+
+@media(max-width:920px){
+  .pg-hero{padding:calc(var(--header-h) + 56px) 0 64px}
+  .pg-hero-grid{grid-template-columns:1fr;gap:40px;align-items:start}
+  .pg-hero h1{max-width:none}
+  .pg-photo{max-width:420px}
 }
 

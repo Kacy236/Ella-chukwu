@@ -58,7 +58,10 @@ export default function Header() {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMoreOpen(false);
+      if (e.key === "Escape") {
+        setMoreOpen(false);
+        setOpen(false);
+      }
     };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
@@ -72,13 +75,13 @@ export default function Header() {
   const darkHero = darkHeroPages.includes(path);
   const lightHero = lightHeroPages.includes(path);
   const overlay = darkHero || lightHero;
-  const solid = scrolled || lightHero; // light pages always show the light bar
+  const solid = scrolled || lightHero || open;
   const moreActive = more.some((n) => n.href === path);
   const cls = ["site-header", overlay && "overlay", solid && "scrolled", open && "menu-open"]
     .filter(Boolean)
     .join(" ");
 
-  const logoSrc = scrolled ? "/images/logo-2.svg" : "/images/logo.svg";
+  const logoSrc = solid ? "/images/logo-2.svg" : "/images/logo.svg";
 
   return (
     <header className={cls}>
@@ -121,7 +124,6 @@ export default function Header() {
                 aria-haspopup="true"
                 onClick={() => {
                   cancelClose();
-                  // with a mouse, hover already opened it, so a click keeps it open
                   setMoreOpen((v) => (usingMouse.current ? true : !v));
                 }}
               >
@@ -147,10 +149,11 @@ export default function Header() {
           Work with Ella
         </Link>
         <button
+          type="button"
           className="burger"
           aria-expanded={open}
           aria-controls="nav"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((prev) => !prev)}
         >
           {open ? "Close" : "Menu"}
         </button>

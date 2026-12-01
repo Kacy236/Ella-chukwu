@@ -3231,3 +3231,9 @@ h1,h2,h3{font-weight:400}
 .pg-hero--light .cnt-alt-quick-row{border-top-color:rgba(20,18,16,.18)}
 .pg-hero--light .cnt-alt-anchor-btn,
 .pg-hero--light .cnt-alt-secondary-link{color:var(--ink)}
+
+.site-header.menu-open .burger {
+  background: var(--header-text);
+  color: var(--header-solid);
+  border-color: var(--header-text);
+}

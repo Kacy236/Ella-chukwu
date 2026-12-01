@@ -231,7 +231,6 @@ export default function Home() {
         const href = organisations.find((x) => x.name.includes(o.key))?.href;
         return (
           <Reveal as="article" className="org-panel" key={o.name} index={i}>
-            <span className="home-kit-num">{o.num}</span>
             <h3>{o.name}</h3>
             <div className="org-role">{o.role}</div>
             <p className="org-tagline">{o.tagline}</p>

@@ -18,53 +18,63 @@ const iconProps = {
   "aria-hidden": true,
 };
 
-/* Strategy & enterprise: target with an arrow hitting the centre */
+/* Strategy & enterprise development: chess rook (strategy, built structure) */
 const StrategyIcon = (
   <svg {...iconProps}>
-    <circle cx="12" cy="12" r="9" />
-    <circle cx="12" cy="12" r="5" />
-    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
-    <path d="M12 12 20.5 3.5M16.5 3.5h4v4" />
+    <path d="M7 9V4h2v2h2V4h2v2h2V4h2v5z" />
+    <path d="M8.6 9 8 17M15.4 9l.6 8" />
+    <path d="M7 21l1-4h8l1 4zM5.5 21h13" />
   </svg>
 );
 
-/* Operations & systems: connected workflow blocks */
+/* Operations & systems: gear / cog */
 const SystemsIcon = (
   <svg {...iconProps}>
-    <rect x="9" y="3" width="6" height="5" rx="1" />
-    <rect x="3" y="16" width="6" height="5" rx="1" />
-    <rect x="15" y="16" width="6" height="5" rx="1" />
-    <path d="M12 8v4M6 16v-4h12v4" />
+    <circle cx="12" cy="12" r="6.5" />
+    <circle cx="12" cy="12" r="2.6" />
+    <path d="M12 2.5V5.5M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2 2M16.7 16.7l2 2M18.7 5.3l-2 2M7.3 16.7l-2 2" />
   </svg>
 );
 
-/* Events, entertainment & hospitality: calendar with a star */
+/* Events, entertainment & hospitality: event ticket */
 const EventsIcon = (
   <svg {...iconProps}>
-    <rect x="3" y="5" width="18" height="16" rx="2" />
-    <path d="M3 10h18M8 3v4M16 3v4" />
-    <path d="m12 12.6.85 1.75 1.9.27-1.38 1.34.33 1.9L12 17l-1.7.86.33-1.9-1.38-1.34 1.9-.27z" />
+    <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1.5a1.5 1.5 0 0 0 0 3V15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1.5a1.5 1.5 0 0 0 0-3V9Z" />
+    <path d="M15 7v10" strokeDasharray="2 2" />
+    <path d="m9 9.8.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3Z" />
   </svg>
 );
 
-/* Leadership & organisational development: a leader with a team */
+/* Leadership & organisational development: org chart */
 const LeadershipIcon = (
   <svg {...iconProps}>
-    <circle cx="12" cy="7" r="3" />
-    <path d="M6.5 20v-1.2a4.3 4.3 0 0 1 4.3-4.3h2.4a4.3 4.3 0 0 1 4.3 4.3V20" />
-    <circle cx="4.8" cy="10" r="2" />
-    <path d="M1.8 19v-.8a3 3 0 0 1 3-3" />
-    <circle cx="19.2" cy="10" r="2" />
-    <path d="M22.2 19v-.8a3 3 0 0 0-3-3" />
+    <circle cx="12" cy="5" r="2.8" />
+    <path d="M12 7.8V11M5 15.5V11h14v4.5" />
+    <circle cx="5" cy="18.2" r="2.6" />
+    <circle cx="12" cy="18.2" r="2.6" />
+    <circle cx="19" cy="18.2" r="2.6" />
+    <path d="M12 11v4.6" />
   </svg>
 );
 
-const expertise: { icon: ReactNode; title: string; text: string }[] = [
-  { icon: StrategyIcon, title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
-  { icon: SystemsIcon, title: "Business Operations & Systems", text: "Building the operational foundations that help businesses scale sustainably." },
-  { icon: EventsIcon, title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
-  { icon: LeadershipIcon, title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
+const expertise: { icon: ReactNode; tone: string; title: string; text: string }[] = [
+  { icon: StrategyIcon, tone: "terra", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
+  { icon: SystemsIcon, tone: "forest", title: "Business Operations & Systems", text: "Building the operational foundations that help businesses scale sustainably." },
+  { icon: EventsIcon, tone: "ink", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
+  { icon: LeadershipIcon, tone: "warm", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
 ];
+
+/* Client logos for the sliding strip.
+   Drop each logo file into /public/images/clients/ and update name + logo here. */
+const clients = [
+  { name: "Client 1", logo: "/images/logo-3.png" },
+  { name: "Client 2", logo: "/images/logo-1.png" },
+  { name: "Client 3", logo: "/images/logo-2.png" },
+];
+
+/* With only 4 logos, repeat them so a single group is wider than the screen.
+   The strip then loops with no empty gap. */
+const clientLoop = [...clients, ...clients, ...clients, ...clients];
 
 const chapters = [
   { number: "01", kicker: "Operations & Systems", title: "The Strategist", summary: "Structuring workflows, governance and scalable operating systems.", href: "/about", image: "/images/img3.jpg", alt: "Ella Chuku advising on business operations and strategy" },
@@ -263,6 +273,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Clients — auto-sliding logo strip */}
+      <section className="clients-band" aria-label="Clients and partners">
+        <div className="wrap">
+          <Reveal className="clients-head">
+            <h2>Trusted by businesses and brands</h2>
+          </Reveal>
+        </div>
+        <div className="clients-marquee">
+          <div className="clients-track">
+            <ul className="clients-group">
+              {clientLoop.map((c, i) => (
+                <li className="client-logo" key={`a-${i}`}>
+                  <img src={c.logo} alt={c.name} loading="lazy" />
+                </li>
+              ))}
+            </ul>
+            <ul className="clients-group" aria-hidden="true">
+              {clientLoop.map((c, i) => (
+                <li className="client-logo" key={`b-${i}`}>
+                  <img src={c.logo} alt="" loading="lazy" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* Expertise */}
       <section>
         <div className="wrap">
@@ -275,7 +312,7 @@ export default function Home() {
           <div className="grid4 home-kit-grid4">
             {expertise.map((s, i) => (
               <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
-                <span className="home-kit-icon">{s.icon}</span>
+                <span className={`home-kit-icon home-kit-icon-${s.tone}`}>{s.icon}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>

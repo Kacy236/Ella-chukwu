@@ -277,7 +277,7 @@ export default function Home() {
       <section className="clients-band" aria-label="Clients and partners">
         <div className="wrap">
           <Reveal className="clients-head">
-            <h2>Trusted by businesses and brands</h2>
+            <h2>Trusted by brands</h2>
           </Reveal>
         </div>
         <div className="clients-marquee">

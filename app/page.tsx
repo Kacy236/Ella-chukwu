@@ -1,15 +1,69 @@
 import Link from "next/link";
 import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
 import { site, organisations, mediaFeatures, products } from "@/lib/content";
 import { Cta } from "@/components/Parts";
 import CountUpStat from "@/components/CountUpStat";
 import Reveal from "@/components/Reveal";
 
-const expertise = [
-  { num: "01", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
-  { num: "02", title: "Business Operations & Systems", text: "Building the operational foundations that help businesses scale sustainably." },
-  { num: "03", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
-  { num: "04", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
+const iconProps = {
+  width: 28,
+  height: 28,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+/* Strategy & enterprise: target with an arrow hitting the centre */
+const StrategyIcon = (
+  <svg {...iconProps}>
+    <circle cx="12" cy="12" r="9" />
+    <circle cx="12" cy="12" r="5" />
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+    <path d="M12 12 20.5 3.5M16.5 3.5h4v4" />
+  </svg>
+);
+
+/* Operations & systems: connected workflow blocks */
+const SystemsIcon = (
+  <svg {...iconProps}>
+    <rect x="9" y="3" width="6" height="5" rx="1" />
+    <rect x="3" y="16" width="6" height="5" rx="1" />
+    <rect x="15" y="16" width="6" height="5" rx="1" />
+    <path d="M12 8v4M6 16v-4h12v4" />
+  </svg>
+);
+
+/* Events, entertainment & hospitality: calendar with a star */
+const EventsIcon = (
+  <svg {...iconProps}>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+    <path d="m12 12.6.85 1.75 1.9.27-1.38 1.34.33 1.9L12 17l-1.7.86.33-1.9-1.38-1.34 1.9-.27z" />
+  </svg>
+);
+
+/* Leadership & organisational development: a leader with a team */
+const LeadershipIcon = (
+  <svg {...iconProps}>
+    <circle cx="12" cy="7" r="3" />
+    <path d="M6.5 20v-1.2a4.3 4.3 0 0 1 4.3-4.3h2.4a4.3 4.3 0 0 1 4.3 4.3V20" />
+    <circle cx="4.8" cy="10" r="2" />
+    <path d="M1.8 19v-.8a3 3 0 0 1 3-3" />
+    <circle cx="19.2" cy="10" r="2" />
+    <path d="M22.2 19v-.8a3 3 0 0 0-3-3" />
+  </svg>
+);
+
+const expertise: { icon: ReactNode; title: string; text: string }[] = [
+  { icon: StrategyIcon, title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
+  { icon: SystemsIcon, title: "Business Operations & Systems", text: "Building the operational foundations that help businesses scale sustainably." },
+  { icon: EventsIcon, title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
+  { icon: LeadershipIcon, title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
 ];
 
 const chapters = [
@@ -23,6 +77,7 @@ const stats = [
   { target: 15, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
   { target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
   { target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
+  { target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
 ];
 
 const galleryFrames = [
@@ -61,6 +116,47 @@ const orgProfiles = [
   },
 ];
 
+const tiltedPillars = [
+  { label: "Business Operations Strategy", tone: "sand", rot: "-4deg", offsetX: "-10px", align: "center" },
+  { label: "Events & Entertainment Consulting", tone: "terra", rot: "3deg", offsetX: "14px", align: "center" },
+  { label: "Venue Management", tone: "forest", rot: "-5deg", offsetX: "-16px", align: "center" },
+  { label: "Systems Development", tone: "ink", rot: "4deg", offsetX: "12px", align: "center" },
+];
+
+/* Pill card — rendered twice: under the hero image on mobile,
+   and in the stack band on desktop. CSS shows only one at a time. */
+function PillCard() {
+  return (
+    <div className="stack-stage">
+      <div className="stack-cluster">
+        {tiltedPillars.map((pill, idx) => (
+          <div
+            key={pill.label}
+            className="stack-pill-slot"
+            style={{ justifyContent: pill.align, zIndex: idx + 1 }}
+          >
+            <span
+              className={`stack-pill stack-pill-${pill.tone}`}
+              style={
+                {
+                  "--pill-x": pill.offsetX,
+                  "--pill-rot": pill.rot,
+                } as CSSProperties
+              }
+            >
+              {pill.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div className="stack-logo-slot">
+        <img src="/images/logo-2.svg" alt="Ella Chuku" className="stack-logo-img" />
+      </div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -83,6 +179,10 @@ export default function Home() {
             <div className="btns home-hero-kit-actions">
               <Link className="btn solid" href="/about">About Ella</Link>
               <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+
+              <span className="hero-bubble hero-bubble-lg" aria-hidden="true" />
+              <span className="hero-bubble hero-bubble-md" aria-hidden="true" />
+              <span className="hero-bubble hero-bubble-sm" aria-hidden="true" />
             </div>
           </div>
 
@@ -99,6 +199,7 @@ export default function Home() {
               />
             </div>
 
+            {/* Desktop only — hidden on mobile via CSS */}
             <div className="home-hero-kit-card">
               <div>
                 <span>Principal Consultant</span>
@@ -109,7 +210,29 @@ export default function Home() {
                 <strong>Future Now Innovations &amp; Concepts</strong>
               </div>
             </div>
+
+            {/* Mobile only — sits directly under the hero image */}
+            <div className="hero-pill-mobile">
+              <PillCard />
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Tilted Pill Cluster Band (hidden on mobile via CSS) */}
+      <section className="stack-band ruled" aria-label="Core practice pillars">
+        <div className="wrap stack-band-inner">
+          <Reveal className="stack-band-copy">
+            <span className="home-ledger-kicker">Systems. People. Process. Execution.</span>
+            <h2>Every moving part, aligned.</h2>
+            <p>
+              Strategy, operations, live events and venue discipline rarely work in isolation. Ella connects how a business is structured with how it performs every day.
+            </p>
+          </Reveal>
+
+          <Reveal variant="fade" className="stack-stage-wrap" index={1}>
+            <PillCard />
+          </Reveal>
         </div>
       </section>
 
@@ -152,7 +275,7 @@ export default function Home() {
           <div className="grid4 home-kit-grid4">
             {expertise.map((s, i) => (
               <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
-                <span className="home-kit-num">{s.num}</span>
+                <span className="home-kit-icon">{s.icon}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </Reveal>
@@ -213,53 +336,53 @@ export default function Home() {
       </section>
 
       {/* Organisations */}
-<section className="ruled">
-  <div className="wrap">
-    <Reveal className="home-kit-head">
-      <div>
-        <span className="home-ledger-kicker">Leadership &amp; Practice</span>
-        <h2>Organisations</h2>
-        <p className="org-lead">
-          Two practices, one standard of execution: structure, strategy and systems applied across events, hospitality and enterprise.
-        </p>
-      </div>
-      <Link className="btn ghost-dark" href="/about#organisations">View leadership profile</Link>
-    </Reveal>
-
-    <div className="org-grid">
-      {orgProfiles.map((o, i) => {
-        const href = organisations.find((x) => x.name.includes(o.key))?.href;
-        return (
-          <Reveal as="article" className="org-panel" key={o.name} index={i}>
-            <h3>{o.name}</h3>
-            <div className="org-role">{o.role}</div>
-            <p className="org-tagline">{o.tagline}</p>
-            <p className="org-text">{o.text}</p>
-
-            <ul className="chips org-chips" aria-label={`${o.name} focus areas`}>
-              {o.focus.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-
-            <dl className="org-ella">
-              <dt>Ella’s role</dt>
-              <dd>{o.ella}</dd>
-            </dl>
-
-            <div className="org-link">
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer">Visit website →</a>
-              ) : (
-                <Link href="/contact">Enquire about {o.key} →</Link>
-              )}
+      <section className="ruled">
+        <div className="wrap">
+          <Reveal className="home-kit-head">
+            <div>
+              <span className="home-ledger-kicker">Leadership &amp; Practice</span>
+              <h2>Organisations</h2>
+              <p className="org-lead">
+                Two practices, one standard of execution: structure, strategy and systems applied across events, hospitality and enterprise.
+              </p>
             </div>
+            <Link className="btn ghost-dark" href="/about#organisations">View leadership profile</Link>
           </Reveal>
-        );
-      })}
-    </div>
-  </div>
-</section>
+
+          <div className="org-grid">
+            {orgProfiles.map((o, i) => {
+              const href = organisations.find((x) => x.name.includes(o.key))?.href;
+              return (
+                <Reveal as="article" className="org-panel" key={o.name} index={i}>
+                  <h3>{o.name}</h3>
+                  <div className="org-role">{o.role}</div>
+                  <p className="org-tagline">{o.tagline}</p>
+                  <p className="org-text">{o.text}</p>
+
+                  <ul className="chips org-chips" aria-label={`${o.name} focus areas`}>
+                    {o.focus.map((f) => (
+                      <li key={f}>{f}</li>
+                    ))}
+                  </ul>
+
+                  <dl className="org-ella">
+                    <dt>Ella’s role</dt>
+                    <dd>{o.ella}</dd>
+                  </dl>
+
+                  <div className="org-link">
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer">Visit website →</a>
+                    ) : (
+                      <Link href="/contact">Enquire about {o.key} →</Link>
+                    )}
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Portrait gallery */}
       <section className="portrait-gallery ruled">

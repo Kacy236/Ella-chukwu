@@ -3237,3 +3237,447 @@ h1,h2,h3{font-weight:400}
   color: var(--header-solid);
   border-color: var(--header-text);
 }
+/* ---------- Tilted Pill Cluster Band ---------- */
+.stack-band{
+  background:var(--band);
+  padding:84px 0;
+}
+.stack-band-inner{
+  display:grid;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:48px;
+  align-items:center;
+}
+.stack-band-copy h2{
+  font-size:clamp(2.3rem,4.5vw,3.6rem);
+  margin-bottom:18px;
+}
+.stack-band-copy p{
+  margin:0;
+  color:var(--muted);
+  font-size:1.02rem;
+  line-height:1.75;
+  max-width:44ch;
+}
+
+/* The coloured card */
+.stack-stage{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:480px;
+  padding:44px 32px 26px;
+  border-radius:32px;
+  background:var(--forest, #2F4A3C);
+  box-shadow:0 28px 60px rgba(20,18,16,.22);
+}
+
+/* Big faint ring behind the pills (like the blue arcs on Bluekite) */
+.stack-stage::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:520px;
+  height:520px;
+  top:-170px;
+  left:-150px;
+  border-radius:50%;
+  border:64px solid rgba(233,223,208,.07);
+}
+
+/* Terracotta swoosh sweeping in from the bottom right */
+.stack-stage::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:640px;
+  height:640px;
+  right:-250px;
+  bottom:-400px;
+  border-radius:50%;
+  background:var(--terra, #B4533C);
+  box-shadow:0 0 0 26px rgba(180,83,60,.28), 0 0 0 54px rgba(233,223,208,.06);
+}
+
+.stack-cluster{
+  position:relative;
+  flex:1;                         /* fill the card */
+  display:flex;
+  flex-direction:column;
+  justify-content:center;         /* centre the pills vertically */
+  gap:14px;                       /* breathing room between pills */
+  padding:4px 0 34px;
+}
+.stack-pill-slot{
+  display:flex;
+  width:100%;
+}
+.stack-pill-slot + .stack-pill-slot{
+  margin-top:0;                   /* remove the overlap */
+}
+
+.stack-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:16px 30px;
+  border-radius:999px;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-size:clamp(.92rem,1.35vw,1.12rem);
+  font-weight:600;
+  letter-spacing:.02em;
+  line-height:1.2;
+  max-width:94%;
+  box-shadow:0 14px 28px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25);
+  transform:translateX(var(--pill-x,0px)) rotate(var(--pill-rot,0deg));
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
+}
+.stack-pill:hover{
+  transform:translateX(var(--pill-x,0px)) rotate(0deg) scale(1.04);
+  box-shadow:0 18px 34px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.3);
+  z-index:20 !important;
+}
+
+/* Light sand pill */
+.stack-pill-sand{
+  background:linear-gradient(135deg,#FBF7F0 0%,var(--sand,#E9DFD0) 100%);
+  color:var(--ink,#141210);
+}
+/* Terracotta pill, lighter top edge so it separates from the swoosh */
+.stack-pill-terra{
+  background:linear-gradient(135deg,#C9694F 0%,var(--terra,#B4533C) 100%);
+  color:#FFF6EC;
+  border:1px solid rgba(255,255,255,.18);
+}
+/* clearer glass pill */
+.stack-pill-forest{
+  background:rgba(233,223,208,.24);
+  color:#FFF6EC;
+  border:1px solid rgba(233,223,208,.45);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+/* Ink pill */
+.stack-pill-ink{
+  background:var(--ink,#141210);
+  color:var(--sand,#E9DFD0);
+  border:1px solid rgba(233,223,208,.12);
+}
+
+/* Logo sits on the card in sand */
+.stack-logo-slot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:18px;
+  border-top:1px solid rgba(233,223,208,.22);
+}
+.stack-logo-img{
+  display:block;
+  width:auto;
+  height:48px;
+  max-width:190px;
+  object-fit:contain;
+  filter:brightness(0) invert(1) sepia(.18) saturate(.6); /* turns the dark logo light sand/white */
+}
+@media(max-width:700px){
+  .stack-band-copy{
+    display:none;
+  }
+}
+
+@media(max-width:900px){
+  .stack-band{padding:68px 0}
+  .stack-band-inner{grid-template-columns:1fr;gap:32px}
+  .stack-stage{padding:32px 18px 18px;border-radius:24px;min-height:0}
+  .stack-stage::before{width:380px;height:380px;border-width:46px;top:-130px;left:-120px}
+  .stack-stage::after{width:440px;height:440px;right:-190px;bottom:-290px}
+  .stack-pill{font-size:.88rem;padding:13px 20px;max-width:100%}
+  .stack-pill-slot + .stack-pill-slot{margin-top:-8px}
+  .stack-logo-img{height:42px}
+}
+/* ---------- Hero glass buttons ---------- */
+.home-hero-kit-actions{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  isolation:isolate;
+}
+
+/* soft colour glow behind the buttons, so the glass has something to blur */
+.home-hero-kit-actions::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:-10px;
+  top:50%;
+  width:260px;
+  height:90px;
+  transform:translateY(-50%);
+  background:radial-gradient(closest-side,rgba(180,83,60,.55),rgba(180,83,60,0));
+  filter:blur(18px);
+  pointer-events:none;
+}
+
+.home-hero-kit-actions .btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:17px 34px;
+  border-radius:999px;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-size:.8rem;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#FFF6EC;
+  border:1px solid rgba(233,223,208,.38);
+  background:
+    radial-gradient(120% 140% at 25% 0%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 55%),
+    rgba(233,223,208,.14);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:
+    0 16px 32px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 -10px 18px rgba(255,255,255,.06);
+  animation:heroFloat 5.5s ease-in-out infinite;
+  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease,background .3s ease,border-color .3s ease;
+}
+
+/* second button floats out of sync */
+.home-hero-kit-actions .btn + .btn{
+  animation-delay:-2.7s;
+}
+
+/* primary: brighter, warmer glass */
+.home-hero-kit-actions .btn.solid{
+  color:var(--ink,#141210);
+  border-color:rgba(255,255,255,.7);
+  background:
+    radial-gradient(120% 140% at 25% 0%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 60%),
+    rgba(233,223,208,.72);
+}
+
+/* small arrow that nudges on hover */
+.home-hero-kit-actions .btn::after{
+  content:"→";
+  font-size:1rem;
+  letter-spacing:0;
+  transition:transform .3s ease;
+}
+
+.home-hero-kit-actions .btn:hover{
+  animation-play-state:paused;
+  transform:translateY(-4px) scale(1.04);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:
+    0 22px 40px rgba(0,0,0,.42),
+    0 0 0 6px rgba(233,223,208,.08),
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -10px 18px rgba(255,255,255,.1);
+}
+.home-hero-kit-actions .btn:hover::after{
+  transform:translateX(4px);
+}
+.home-hero-kit-actions .btn.ghost:hover{
+  background:
+    radial-gradient(120% 140% at 25% 0%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 55%),
+    rgba(233,223,208,.22);
+}
+
+@keyframes heroFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .home-hero-kit-actions .btn{animation:none}
+}
+
+@media(max-width:600px){
+  .home-hero-kit-actions{gap:14px}
+  .home-hero-kit-actions .btn{padding:15px 26px;font-size:.74rem}
+}
+/* ---------- Floating transparent bubbles ---------- */
+.hero-bubble{
+  position:absolute;
+  z-index:3;
+  pointer-events:none;
+  border-radius:50%;
+  will-change:transform;
+
+  /* almost fully transparent body, light rim, soft colour at the edges */
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(255,255,255,0) 52%,
+      rgba(233,223,208,.18) 74%,
+      rgba(255,255,255,.4) 100%);
+  border:1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(2.5px) saturate(150%);
+  backdrop-filter:blur(2.5px) saturate(150%);
+  box-shadow:
+    inset 0 0 14px rgba(255,255,255,.35),
+    inset 8px 0 16px rgba(180,83,60,.22),     /* terracotta tint, left edge */
+    inset -8px -4px 16px rgba(120,170,150,.2),/* green tint, right edge */
+    0 14px 26px rgba(0,0,0,.18);
+}
+
+/* main shine */
+.hero-bubble::before{
+  content:"";
+  position:absolute;
+  top:12%;
+  left:16%;
+  width:34%;
+  height:20%;
+  border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));
+  transform:rotate(-30deg);
+  filter:blur(.4px);
+}
+
+/* small reflection, bottom right */
+.hero-bubble::after{
+  content:"";
+  position:absolute;
+  bottom:14%;
+  right:16%;
+  width:16%;
+  height:16%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.7),rgba(255,255,255,0) 70%);
+}
+
+.hero-bubble-lg{
+  width:78px;height:78px;
+  left:22%;top:-34px;
+  animation:bubbleDriftA 9s ease-in-out infinite;
+}
+.hero-bubble-md{
+  width:46px;height:46px;
+  left:64%;top:6px;
+  animation:bubbleDriftB 7s ease-in-out infinite;
+  animation-delay:-3s;
+}
+.hero-bubble-sm{
+  width:26px;height:26px;
+  left:42%;top:44px;
+  animation:bubbleDriftC 6s ease-in-out infinite;
+  animation-delay:-1.5s;
+}
+
+/* each bubble wanders on its own path and wobbles slightly */
+@keyframes bubbleDriftA{
+  0%,100%{transform:translate(0,0) scale(1,1)}
+  25%{transform:translate(46px,18px) scale(1.04,.97)}
+  50%{transform:translate(90px,-8px) scale(.97,1.04)}
+  75%{transform:translate(38px,26px) scale(1.03,.98)}
+}
+@keyframes bubbleDriftB{
+  0%,100%{transform:translate(0,0) scale(1,1)}
+  33%{transform:translate(-60px,22px) scale(1.05,.96)}
+  66%{transform:translate(-110px,-6px) scale(.96,1.05)}
+}
+@keyframes bubbleDriftC{
+  0%,100%{transform:translate(0,0)}
+  30%{transform:translate(70px,-14px)}
+  60%{transform:translate(120px,10px)}
+}
+
+@media(max-width:600px){
+  .hero-bubble-lg{width:56px;height:56px;left:14%;top:-28px}
+  .hero-bubble-md{width:34px;height:34px;left:60%}
+  .hero-bubble-sm{width:20px;height:20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-bubble{animation:none}
+}
+.hero-pill-mobile{
+  display:none;
+}
+
+@media(max-width:700px){
+  .home-hero-kit-card{
+    display:none;
+  }
+
+  .hero-pill-mobile{
+    display:block;
+    margin-top:20px;
+  }
+  .hero-pill-mobile .stack-stage{
+    border:1px solid rgba(233,223,208,.18);
+  }
+
+  .stack-band{
+    display:none;
+  }
+}
+@media(max-width:700px){
+  .home-hero-kit-grid{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+  .home-hero-kit-copy,
+  .home-hero-kit-visual{
+    display:contents;
+  }
+  .home-hero-kit-eyebrow{
+  display:none;
+}
+
+  /* order: eyebrow → name → mantra → portrait → buttons → pill card */
+  .home-hero-kit-eyebrow{order:1}
+  .home-hero-kit-name{order:2}
+  .home-hero-kit-mantra{order:3}
+  .home-hero-kit-portrait{order:4}
+  .home-hero-kit-actions{order:5; margin-top:26px}
+  .hero-pill-mobile{order:6}
+
+  /* same font as before, just smaller */
+  .home-hero-kit-name{
+    font-size:clamp(2rem,9vw,2.6rem);
+    line-height:1.05;
+    margin:8px 0 10px;
+  }
+  .home-hero-kit-mantra{
+    font-size:.95rem;
+    line-height:1.55;
+    margin:0 0 22px;
+  }
+}
+.by-num-grid{
+  grid-template-columns:repeat(4,1fr);
+}
+@media(max-width:700px){
+  .by-num-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:28px 16px;
+  }
+}
+.home-kit-icon{
+  display:inline-grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  margin-bottom:18px;
+  border-radius:50%;
+  color:var(--terra,#B4533C);
+  background:rgba(180,83,60,.1);
+  border:1px solid rgba(180,83,60,.28);
+  transition:background .3s ease,color .3s ease,transform .3s ease;
+}
+.home-kit-svc:hover .home-kit-icon{
+  background:var(--terra,#B4533C);
+  color:var(--sand,#E9DFD0);
+  transform:translateY(-3px);
+}

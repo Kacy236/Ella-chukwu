@@ -3824,22 +3824,8 @@ body{
   .clients-track{animation-duration:30s}
 }
 
-/* ---------- Floating pills ---------- */
-.stack-pill-slot{
-  animation:pillFloat 5.5s ease-in-out infinite;
-}
-.stack-pill-slot:nth-child(2){animation-duration:6.4s;animation-delay:-1.8s}
-.stack-pill-slot:nth-child(3){animation-duration:5.8s;animation-delay:-3.2s}
-.stack-pill-slot:nth-child(4){animation-duration:6.9s;animation-delay:-4.6s}
-
-@keyframes pillFloat{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-9px)}
-}
-
 @media (prefers-reduced-motion:reduce){
   .clients-track,
-  .stack-pill-slot{animation:none}
   .clients-marquee{overflow-x:auto}
 }
 /* Bring Ella Chuku back visually on desktop */
@@ -3858,5 +3844,232 @@ body{
 @media (max-width: 700px) {
   .home-hero-kit-mantra {
     display: none;
+  }
+}
+/* ---------- Hero cutout: cropped, faded, glass card ---------- */
+.home-hero-kit-visual{
+  position:relative;
+}
+
+.home-hero-kit-visual .hero-cutout{
+  position:relative;
+  width:100%;
+  height:clamp(520px,74vh,680px);
+  aspect-ratio:auto;
+  margin:0;
+  background:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+  overflow:visible;
+  isolation:isolate;
+}
+
+/* soft blurred "ELLA" behind her */
+.hero-cutout::before{
+  content:"ELLA";
+  position:absolute;
+  top:4%;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:0;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-weight:600;
+  font-size:clamp(4rem,9vw,7.5rem);
+  letter-spacing:.06em;
+  line-height:1;
+  color:rgba(120,170,145,.32);
+  filter:blur(12px);
+  pointer-events:none;
+}
+
+/* the frame crops her to the upper body and fades the bottom away */
+.hero-cutout-frame{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 58%,transparent 100%);
+}
+.hero-cutout-img{
+  transform:scale(1.9);          /* zoom: raise for closer, lower for wider */
+  transform-origin:50% 6%;
+  filter:drop-shadow(0 24px 40px rgba(0,0,0,.35));
+}
+
+/* glass card laid over the faded part of the photo */
+.home-hero-kit-visual .home-hero-kit-card{
+  position:absolute;
+  left:6%;
+  right:6%;
+  bottom:-26px;
+  z-index:3;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  padding:22px 26px;
+  border-radius:28px;
+  border:1px solid rgba(233,223,208,.35);
+  background:rgba(233,223,208,.1);
+  -webkit-backdrop-filter:blur(16px) saturate(130%);
+  backdrop-filter:blur(16px) saturate(130%);
+  box-shadow:0 20px 44px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.home-hero-kit-visual .home-hero-kit-card > div{
+  padding:0 18px;
+  border:0;
+}
+.home-hero-kit-visual .home-hero-kit-card > div + div{
+  border-left:1px solid rgba(233,223,208,.25);
+}
+
+@media(max-width:700px){
+  .home-hero-kit-visual .hero-cutout{height:460px}
+}
+/* ---------- Closing call to action ---------- */
+/* keep the bubbles around the button instead of spreading across the full width */
+.cta .cta-actions{
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+  justify-content:center;
+}
+
+/* the soft glow behind the button was terracotta, which disappears on an orange background */
+.cta .cta-actions::before{
+  background:radial-gradient(closest-side,rgba(233,223,208,.55),rgba(233,223,208,0));
+}
+/* ---------- Hero image: bigger and raised (desktop) ---------- */
+@media(min-width:701px){
+  .home-hero-kit-visual{
+    transform:translateY(-44px);       /* raises the whole image side */
+  }
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(600px,86vh,780px);    /* taller frame = bigger image */
+  }
+  .hero-cutout-img{
+    transform:scale(2.35);             /* was 1.9 */
+    transform-origin:50% 4%;
+  }
+  .hero-cutout::before{
+    font-size:clamp(5rem,11vw,9rem);   /* keeps the blurred ELLA in proportion */
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media(max-width:700px){
+  /* remove Principal Consultant / Managing Partner (wins over the glass-card rule) */
+  .home-hero-kit-visual .home-hero-kit-card{
+    display:none;
+  }
+
+  .home-hero-kit-visual .hero-cutout{
+    width:100%;
+    height:clamp(430px,118vw,560px);
+    margin:6px 0 0;
+  }
+  .hero-cutout-img{
+    transform:scale(1.6);
+    transform-origin:50% 5%;
+  }
+  .hero-cutout::before{
+    font-size:clamp(3.4rem,20vw,5.4rem);
+    top:6%;
+  }
+  .hero-cutout-frame{
+    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+  }
+}
+@media(max-width:700px){
+  /* slightly shorter frame, so less empty fade at the bottom */
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(400px,106vw,510px);
+  }
+  .hero-cutout-frame{
+    -webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 52%,transparent 100%);
+  }
+
+  /* pull the buttons up into the faded part of the image */
+  .home-hero-kit-grid .home-hero-kit-actions{
+    position:relative;
+    z-index:4;
+    margin-top:-110px;
+  }
+}
+/* hero sits closer to the header */
+.home-hero-kit{
+  padding-top:clamp(16px,3.6vw,54px) !important;
+}
+.home-hero-kit-grid{
+  min-height:0 !important;
+  padding-top:0 !important;
+}
+
+@media(max-width:700px){
+  .home-hero-kit{
+    padding-top:4px !important;
+  }
+}
+/* ---------- Logo floating around the pill card ---------- */
+.stack-logo-slot{
+  position:relative;
+  z-index:6;                 /* lets the logo drift over the pills */
+}
+.stack-logo-img{
+  --fx:80px;                 /* how far it roams sideways */
+  --fy:70px;                 /* how far it roams upward */
+  animation:logoDrift 18s ease-in-out infinite;
+  will-change:transform;
+}
+
+@keyframes logoDrift{
+  0%,100%{transform:translate(0,0)}
+  20%{transform:translate(var(--fx),calc(var(--fy) * -.45))}
+  40%{transform:translate(calc(var(--fx) * .25),calc(var(--fy) * -1))}
+  60%{transform:translate(calc(var(--fx) * -.9),calc(var(--fy) * -.6))}
+  80%{transform:translate(calc(var(--fx) * -.35),calc(var(--fy) * -.1))}
+}
+
+@media(max-width:700px){
+  .stack-logo-img{
+    --fx:46px;
+    --fy:56px;
+    animation-duration:13s;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .stack-logo-img{animation:none}
+}
+@media(max-width:700px){
+  /* pull the buttons closer to the image */
+  .home-hero-kit-grid .home-hero-kit-actions{
+    margin-top:-145px;          /* was -110px */
+    gap:14px;
+  }
+
+  /* clear glass buttons, so the fading image shows through */
+  .home-hero-kit-actions .btn,
+  .home-hero-kit-actions .btn.solid,
+  .home-hero-kit-actions .btn.ghost{
+    color:#FFF6EC;
+    border:1px solid rgba(255,255,255,.38);
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 55%,rgba(255,255,255,.1) 100%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:
+      0 10px 26px rgba(0,0,0,.28),
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 0 -1px 0 rgba(255,255,255,.12);
+  }
+
+  /* the first button is only slightly warmer, so it still reads as primary */
+  .home-hero-kit-actions .btn.solid{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.3) 0%,rgba(233,223,208,.1) 55%,rgba(255,255,255,.14) 100%);
+    border-color:rgba(255,255,255,.55);
   }
 }

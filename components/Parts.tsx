@@ -12,8 +12,16 @@ export function Cta({ title, buttons }: { title: string; buttons: { href: string
     <section className="cta">
       <div className="wrap">
         <h2>{title}</h2>
-        <div className="btns">
-          {buttons.map((b, i) => <Link key={b.href + b.label} className={`btn ${i === 0 ? "solid" : "ghost"}`} href={b.href}>{b.label}</Link>)}
+        <div className="btns home-hero-kit-actions cta-actions">
+          {buttons.map((b, i) => (
+            <Link key={b.href + b.label} className={`btn ${i === 0 ? "solid" : "ghost"}`} href={b.href}>
+              {b.label}
+            </Link>
+          ))}
+
+          <span className="hero-bubble hero-bubble-lg" aria-hidden="true" />
+          <span className="hero-bubble hero-bubble-md" aria-hidden="true" />
+          <span className="hero-bubble hero-bubble-sm" aria-hidden="true" />
         </div>
       </div>
     </section>

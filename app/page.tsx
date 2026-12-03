@@ -2,9 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { site, organisations, mediaFeatures, products } from "@/lib/content";
-import { Cta } from "@/components/Parts";
 import CountUpStat from "@/components/CountUpStat";
 import Reveal from "@/components/Reveal";
+import { Cta } from "@/components/Parts";
 
 const iconProps = {
   width: 28,
@@ -70,6 +70,9 @@ const clients = [
   { name: "Client 1", logo: "/images/logo-3.png" },
   { name: "Client 2", logo: "/images/logo-1.png" },
   { name: "Client 3", logo: "/images/logo-2.png" },
+  { name: "Client 4", logo: "/images/logo-4.png" },
+  { name: "Client 5", logo: "/images/logo-5.png" },
+  { name: "Client 6", logo: "/images/logo-6.png" },
 ];
 
 /* With only 4 logos, repeat them so a single group is wider than the screen.
@@ -197,17 +200,20 @@ export default function Home() {
           </div>
 
           <div className="home-hero-kit-visual">
-            <div className="portrait home-hero-kit-portrait">
-              <Image
-                src="/images/hero.jpg"
-                alt={`Portrait of ${site.name}`}
-                fill
-                priority
-                sizes="(max-width: 920px) 100vw, 40vw"
-                className="home-hero-kit-img"
-                style={{ objectFit: "cover", objectPosition: "center top" }}
-              />
-            </div>
+            <div className="portrait home-hero-kit-portrait hero-cutout">
+  <div className="hero-cutout-frame">
+    <Image
+  src="/images/hero.png"
+  alt={`Portrait of ${site.name}`}
+  fill
+  priority
+  quality={95}
+  sizes="(max-width: 700px) 250vw, 1400px"
+  className="hero-cutout-img"
+  style={{ objectFit: "contain", objectPosition: "center top" }}
+/>
+  </div>
+</div>
 
             {/* Desktop only — hidden on mobile via CSS */}
             <div className="home-hero-kit-card">
@@ -537,9 +543,9 @@ export default function Home() {
       )}
 
       <Cta
-        title="Have a project, speaking invitation or partnership in mind?"
-        buttons={[{ href: "/contact", label: "Work with Ella" }]}
-      />
+  title="Have a project, speaking invitation or partnership in mind?"
+  buttons={[{ href: "/contact", label: "Work with Ella" }]}
+/>
     </>
   );
 }

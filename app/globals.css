@@ -4825,7 +4825,7 @@ body{
   border-color: rgba(233, 223, 208, 0.5);
 }
 
-/* ---------- Image: closer crop, head to chest, soft fade at the bottom ---------- */
+/* ---------- Image: closer crop, head to chest, soft fade at top & bottom ---------- */
 .hero-cutout::before {
   display: none; /* removes the blurred "ELLA" word */
 }
@@ -4842,11 +4842,11 @@ body{
 .hero-cutout-frame {
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
     linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 80%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -4862,15 +4862,15 @@ body{
     transform-origin: 50% 0%;
   }
 
-  /* Stronger bottom & edge fade on mobile */
+  /* Top, bottom, and side fade on mobile */
   .hero-cutout-frame {
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
-      linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+      linear-gradient(to bottom, transparent 0%, #000 16%, #000 45%, transparent 100%);
     -webkit-mask-composite: source-in;
     mask-image:
-      linear-gradient(to right, transparent 0%, #000 -14%, #000 66%, transparent 100%),
-      linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+      linear-gradient(to right, transparent 0%, #000 -14%, #000 76%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 -16%, #000 35%, transparent 100%);
     mask-composite: intersect;
   }
 

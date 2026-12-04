@@ -218,15 +218,11 @@ export default function Home() {
 
             {/* Desktop only — hidden on mobile via CSS */}
             <div className="home-hero-kit-card">
-              <div>
-                <span>Principal Consultant</span>
-                <strong>A2Z Events</strong>
-              </div>
-              <div>
-                <span>Managing Partner</span>
-                <strong>Future Now Innovations &amp; Concepts</strong>
-              </div>
-            </div>
+  <span className="hero-card-eyebrow">Business Operations and Events Strategist</span>
+  <p className="hero-card-desc">
+    specialising in systems development, venue management, and business growth.
+  </p>
+</div>
 
             {/* Mobile only — sits directly under the hero image */}
             <div className="hero-pill-mobile">

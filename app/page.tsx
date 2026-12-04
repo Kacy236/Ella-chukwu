@@ -214,8 +214,7 @@ export default function Home() {
 />
   </div>
 </div>
- {/* big floating bubble, desktop only */}
-  <span className="hero-bubble hero-bubble-xl" aria-hidden="true" />
+ 
 
             {/* Desktop only — hidden on mobile via CSS */}
             <div className="home-hero-kit-card">

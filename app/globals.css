@@ -4580,3 +4580,129 @@ body{
     text-align:center;
   }
 }
+@media(min-width:701px){
+
+  /* ---------- Background: khaki glow top-left, deep green, near-black bottom-right ---------- */
+  .home-hero-kit{
+    background:
+      radial-gradient(62% 78% at 2% 0%,rgba(178,168,128,.95) 0%,rgba(128,134,104,.55) 30%,rgba(47,74,60,0) 66%),
+      radial-gradient(70% 80% at 100% 100%,rgba(10,12,10,.85) 0%,rgba(10,12,10,0) 70%),
+      linear-gradient(115deg,#2d4b3c 0%,#243a2f 48%,#131a15 100%) !important;
+    padding-bottom:72px !important;      /* the card now sits inside the hero, so less space is needed */
+  }
+
+  /* ---------- Text colours and spacing from the design ---------- */
+  .home-hero-kit-eyebrow{
+    color:#C8B88C;
+  }
+  .home-hero-kit-mantra{
+    font-family:var(--font-montserrat),"Montserrat",sans-serif;
+    font-weight:300;
+    font-size:clamp(1.5rem,2.2vw,2.15rem);
+    line-height:1.35;
+    color:#CDBF98;
+    max-width:24em;
+  }
+  .home-hero-kit-actions{
+    margin-top:40px;
+  }
+
+  /* ---------- Buttons: peach primary, grey-green glass secondary ---------- */
+  .home-hero-kit-actions .btn.solid{
+    background:linear-gradient(120deg,#F7ECE2 0%,#F3D3C6 100%);
+    color:#2a1f1a;
+    border-color:rgba(255,255,255,.7);
+  }
+  .home-hero-kit-actions .btn.ghost{
+    background:linear-gradient(120deg,rgba(255,255,255,.12) 0%,rgba(150,170,155,.34) 100%);
+    color:#F3EBDD;
+    border-color:rgba(233,223,208,.5);
+  }
+
+  /* ---------- Image: closer crop, head to chest, soft fade at the bottom ---------- */
+  .hero-cutout::before{
+    display:none;                         /* removes the blurred "ELLA" word */
+  }
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(560px,82vh,720px);
+  }
+  .hero-cutout-img{
+    transform:scale(1.45);
+    transform-origin:50% 0%;
+  }
+  .hero-cutout-frame{
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0%,#000 20%,#000 80%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 80%,transparent 100%);
+    mask-image:
+      linear-gradient(to right,transparent 0%,#000 20%,#000 80%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 80%,transparent 100%);
+  }
+
+  /* ---------- Glass card: now over her chest, inside the image ---------- */
+  .home-hero-kit-visual .home-hero-kit-card{
+    left:9%;
+    right:9%;
+    bottom:-20px;                          /* was negative, the card no longer hangs below */
+    padding:22px 6px;
+    border-radius:26px;
+    border:1px solid rgba(255,255,255,.4);
+    background:
+      radial-gradient(110% 140% at 100% 0%,rgba(214,190,120,.14) 0%,rgba(214,190,120,0) 60%),
+      linear-gradient(135deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.06) 100%);
+    -webkit-backdrop-filter:blur(8px) saturate(135%);
+    backdrop-filter:blur(8px) saturate(135%);
+    box-shadow:
+      0 20px 44px rgba(0,0,0,.3),
+      inset 0 1px 0 rgba(255,255,255,.55),
+      inset 0 -1px 0 rgba(255,255,255,.12);
+  }
+  .home-hero-kit-visual .home-hero-kit-card span{
+    align-items:flex-start;               /* the dot sits at the top of a two-line label */
+    color:#F6EEE2;
+  }
+  .home-hero-kit-visual .home-hero-kit-card span::before{
+    margin-top:.3em;
+  }
+  .home-hero-kit-visual .home-hero-kit-card strong{
+    color:#F6EEE2;
+  }
+}
+/* 1. Bring the write-up down so its bottom lines up with the card's bottom */
+.home-hero-kit-grid{
+  align-items:end !important;
+}
+.home-hero-kit-copy{
+  margin-bottom:-20px !important;   /* same value as the card's bottom:-20px */
+}
+.home-hero-kit-actions{
+  margin-bottom:0 !important;
+}
+
+/* 2. Brighter orange dot in the card */
+.home-hero-kit-visual .home-hero-kit-card span::before{
+  background:radial-gradient(circle at 35% 35%, #ff8a63 0%, #ee4b28 70%);
+  box-shadow:
+    0 0 0 3px rgba(238,75,40,.28),
+    0 0 12px rgba(255,100,60,.9);
+}
+/* 1. Remove the arrows inside the hero buttons */
+.home-hero-kit-actions .btn::before,
+.home-hero-kit-actions .btn::after{
+  content:none !important;
+  display:none !important;
+}
+.home-hero-kit-actions .btn svg{
+  display:none !important;
+}
+
+/* 2. Card interior colour: milky frosted glass with a red tint top-left,
+      yellow on the right, and dark olive at the bottom */
+.home-hero-kit-visual .home-hero-kit-card{
+  background:
+    radial-gradient(45% 60% at 8% 12%,  rgba(200,95,80,.38)  0%, rgba(200,95,80,0)  70%),
+    radial-gradient(40% 55% at 92% 8%,  rgba(228,205,70,.55) 0%, rgba(228,205,70,0) 70%),
+    radial-gradient(35% 50% at 94% 92%, rgba(214,190,70,.40) 0%, rgba(214,190,70,0) 70%),
+    radial-gradient(70% 55% at 40% 108%, rgba(38,48,28,.60)  0%, rgba(38,48,28,0)   70%),
+    linear-gradient(135deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,.20) 100%);
+}

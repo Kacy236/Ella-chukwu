@@ -141,9 +141,9 @@ const longVersionChapters = [
 
 const bioHighlights = [
   {
-    dt: "Experience",
-    dd: "15+ years since 2007 across operations, enterprise, hospitality & events",
-  },
+  dt: "Experience",
+  dd: "20+ years across event operations, venue management & project coordination",
+},
   {
     dt: "Principal Consultant",
     dd: "A2Z Events (All To Zilch Events)",
@@ -207,7 +207,14 @@ const philosophyPillars = [
     text: "Ideas alone do not sustain a business—consistent execution and accountable teams turn plans into lasting reality.",
   },
 ];
-
+const profileParagraphs = [
+  "Ella Chuku is a seasoned Event Operations and Venue Management Professional with over 20 years of experience in event management, venue operations, project coordination and the delivery of large-scale corporate, institutional, entertainment and international events.",
+  "Throughout her career, she has built extensive experience in managing event venues, overseeing operational activities, coordinating multidisciplinary teams and ensuring the effective execution of complex event projects. Her expertise spans venue management, facility operations, event planning, logistics, stakeholder engagement, vendor coordination and operational systems development.",
+  "Her professional experience includes involvement in notable engagements such as MTN at 10, The Headies Awards, Mark Zuckerberg’s visit to Lagos, Sundar Pichai’s visit to Lagos, the Anambra State Investment Summit, Miss Earth Nigeria, the Climate Action African Forum (CAAF), Dave in Lagos and the EU-Nigeria Business Summit.",
+  "She has also been associated with the management of established venues including Landmark Centre, The Podium, The Jewel Aeida, The EUI Centre, the International Conference Centre, Awka, the National Theatre, Lagos, and Hard Rock Lagos.",
+  "Ella brings a management-driven approach to event delivery, combining operational planning, resource coordination, team supervision and stakeholder management to create efficient venue environments and successful event experiences.",
+  "With a career spanning more than two decades, she brings practical industry knowledge, organisational leadership and the operational competence required to manage demanding event environments and support the delivery of high-level international engagements.",
+];
 export default function About() {
   return (
     <>
@@ -284,39 +291,43 @@ export default function About() {
       </section>
 
       <section className="bio-section ruled" aria-labelledby="biography-heading">
-        <div className="wrap bio-grid">
-          <div className="bio-sidebar">
-            <span className="bio-kicker">Biography</span>
-            <h2 id="biography-heading">Ella Chuku</h2>
-            <p className="bio-subtitle">
-              Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert &amp; Systems Development Specialist.
-            </p>
+  <div className="wrap bio-grid">
+    <div className="bio-sidebar">
+      <span className="bio-kicker">Professional Profile</span>
+      <h2 id="biography-heading">Ella Chuku</h2>
+      <p className="bio-subtitle">
+        Event Operations &amp; Venue Management Professional.
+      </p>
 
-            <dl className="bio-meta">
-              {bioHighlights.map((item, idx) => (
-                <ScrollRevealItem key={item.dt} index={idx} delayMs={90}>
-                  <div className="bio-meta-row">
-                    <dt>{item.dt}</dt>
-                    <dd>{item.dd}</dd>
-                  </div>
-                </ScrollRevealItem>
-              ))}
-            </dl>
-          </div>
-
-          <ScrollRevealItem className="bio-card" index={1} delayMs={100}>
-            <p className="bio-dropcap">
-              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.
-            </p>
-            <p>
-              Since 2007, she has built a career around helping businesses move beyond ideas into structured, sustainable and efficiently managed enterprises, serving as Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
-            </p>
-            <p className="bio-closing">
-              Her work focuses on helping entrepreneurs, business leaders and organisations identify operational gaps, establish effective systems, strengthen organisational structures and build enterprises designed not just to start, but to last.
-            </p>
+      <dl className="bio-meta">
+        {bioHighlights.map((item, idx) => (
+          <ScrollRevealItem key={item.dt} index={idx} delayMs={90}>
+            <div className="bio-meta-row">
+              <dt>{item.dt}</dt>
+              <dd>{item.dd}</dd>
+            </div>
           </ScrollRevealItem>
-        </div>
-      </section>
+        ))}
+      </dl>
+    </div>
+
+    <ScrollRevealItem className="bio-card" index={1} delayMs={100}>
+      {profileParagraphs.map((text, i) => (
+        <p
+          key={i}
+          className={
+            i === 0 ? "bio-dropcap" : i === profileParagraphs.length - 1 ? "bio-closing" : undefined
+          }
+        >
+          {text}
+        </p>
+      ))}
+      <p className="bio-closing">
+        <em>Her professional philosophy is centred on effective management, operational excellence, strategic coordination and successful execution.</em>
+      </p>
+    </ScrollRevealItem>
+  </div>
+</section>
 
       <section className="profile journey-section" aria-labelledby="journey-heading">
         <div className="wrap">

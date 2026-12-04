@@ -4073,3 +4073,59 @@ body{
     border-color:rgba(255,255,255,.55);
   }
 }
+/* ---------- Hero image: reduced size for the closer-cropped photo ---------- */
+@media(min-width:701px){
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(520px,76vh,660px);
+  }
+  .hero-cutout-img{
+    transform:scale(1);              /* was 2.35 */
+    transform-origin:50% 0%;
+  }
+  .hero-cutout::before{
+    font-size:clamp(4rem,9vw,7.5rem);
+  }
+}
+
+@media(max-width:700px){
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(380px,110vw,500px);
+  }
+  .hero-cutout-img{
+    transform:scale(1);              /* was 1.6 */
+    transform-origin:50% 0%;
+  }
+}
+@media(min-width:701px){
+  .home-hero-kit-visual{
+    transform:none;              /* removes the -44px lift */
+    padding-top:48px;            /* gap between the header and her head */
+  }
+}
+@media(max-width:700px){
+  .home-hero-kit-visual .hero-cutout{
+    margin-top:72px;        /* space between the header and her head */
+  }
+}
+/* ---------- Fade the sides of the hero image ---------- */
+.hero-cutout-frame{
+  -webkit-mask-image:
+    linear-gradient(to right,transparent 0%,#000 28%,#000 72%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,#000 5%,#000 58%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right,transparent 0%,#000 38%,#000 64%,transparent 100%),
+    linear-gradient(to bottom,transparent 0%,#000 5%,#000 58%,transparent 100%);
+  mask-composite:intersect;
+}
+
+@media(max-width:700px){
+  .hero-cutout-frame{
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 4%,#000 62%,transparent 100%);
+    mask-image:
+      linear-gradient(to right,transparent 0%,#000 34%,#000 64%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 4%,#000 62%,transparent 100%);
+  }
+}

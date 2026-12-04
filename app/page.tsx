@@ -203,7 +203,7 @@ export default function Home() {
             <div className="portrait home-hero-kit-portrait hero-cutout">
   <div className="hero-cutout-frame">
     <Image
-  src="/images/hero.png"
+  src="/images/hero2.webp"
   alt={`Portrait of ${site.name}`}
   fill
   priority

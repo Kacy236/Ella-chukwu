@@ -68,6 +68,7 @@ const logos = [
   { name: "Logo – Ink", preview: "/images/logo-2.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
   { name: "Logo – Inkk", preview: "/images/logo-6.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
   { name: "Logo – Inkkk", preview: "/images/logo-4.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
+  { name: "Logo – Inkkkk", preview: "/images/logo-2.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
 ];
 
 const usageRules = [

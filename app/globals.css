@@ -4556,3 +4556,27 @@ body{
   aspect-ratio:3/4;
   border-radius:16px;
 }
+/* logos: 4 in a row, same as the photos */
+.mk-logo-grid{
+  grid-template-columns:repeat(4,1fr);
+  gap:22px;
+}
+
+@media(max-width:900px){
+  .mk-logo-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* hero buttons: same width on mobile */
+@media(max-width:700px){
+  .med-hero-btns{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:12px;
+  }
+  .med-hero-btns .btn{
+    width:100%;
+    justify-content:center;
+    text-align:center;
+  }
+}

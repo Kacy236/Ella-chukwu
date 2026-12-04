@@ -3,8 +3,175 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Cta } from "@/components/Parts";
 import { mediaFeatures, articles } from "@/lib/content";
+
+/* ------------------------------------------------------------------ */
+/*  MEDIA KIT DATA — edit everything in this block                     */
+/* ------------------------------------------------------------------ */
+
+/* Put the PDF in /public/media-kit/ and keep this name (or change it). */
+const SPEAKER_KIT_PDF = "/media-kit/ella-chuku-speaker-kit.pdf";
+
+/* Leave an href empty ("") to hide that button until you have the link. */
+const socialLinks = [
+  { label: "LinkedIn", href: "" },
+  { label: "Instagram", href: "https://www.instagram.com/ellachuku_/" },
+  { label: "Facebook", href: "" },
+];
+
+/* Draft bios built from the site copy. Review and edit before publishing. */
+const bios = [
+  {
+    key: "one-line",
+    label: "One-line bio",
+    collapsible: false,
+    text:
+      "Ella Chuku is a business operations strategist, events and entertainment consultant and venue management expert, helping leaders build sustainable businesses through structure, strategy and systems.",
+  },
+  {
+    key: "short",
+    label: "Short bio",
+    collapsible: false,
+    text:
+      "Ella Chuku is a Business Operations Strategist, Events & Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of experience across business operations, enterprise development, hospitality and the events industry. Since 2007 she has helped businesses move beyond ideas into structured, sustainable enterprises as Principal Consultant at A2Z Events and Managing Partner at Future Now Innovations & Concepts.",
+  },
+  {
+    key: "mid",
+    label: "Mid-length bio",
+    collapsible: true,
+    text:
+      "Ella Chuku is a Business Operations Strategist, Events & Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.\n\nAs Principal Consultant at A2Z Events (All To Zilch Events), she leads strategic and operational consulting across events, entertainment and hospitality, with a focus on production planning, run-of-show discipline, vendor and timeline control, and venue readiness.\n\nAs Managing Partner at Future Now Innovations & Concepts, she guides leaders toward strategic thinking, operational efficiency and sustainable growth, helping them build enterprises designed not just to start, but to last.",
+  },
+  {
+    key: "long",
+    label: "Long bio",
+    collapsible: true,
+    text:
+      "Ella Chuku is a Business Operations Strategist, Events & Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry. Her approach is simple: build with structure, lead with strategy and grow with systems.\n\nSince 2007 she has helped businesses move beyond ideas into structured, sustainable and efficiently managed enterprises. Her work includes delivering 500+ events and activations, structuring 120+ businesses and teams, and managing 10+ venues.\n\nAs Principal Consultant at A2Z Events (All To Zilch Events), she leads strategic and operational consulting across events, entertainment and hospitality, focusing on the systems, management structures and customer experiences that keep events and venues running well.\n\nAs Managing Partner at Future Now Innovations & Concepts, she brings together strategic thinking, operational efficiency and sustainable business development, helping leaders build enterprises designed not just to start, but to last.\n\nElla speaks and advises on business structure, operational excellence and sustainable growth. Her keynote and workshop topics include building businesses that actually work, why systems matter, moving from chaos to control, and how founders evolve from doing everything to leading a business.",
+  },
+];
+
+/* Headshots: swap these for your high-resolution originals in
+   /public/media-kit/ when you have them (keep the file names in sync). */
+const headshots = [
+  { name: "Portrait 1", src: "/images/media1.jpg", file: "ella-chuku-portrait-1.jpg" },
+  { name: "Portrait 2", src: "/images/img2.jpg", file: "ella-chuku-portrait-2.jpg" },
+  { name: "Portrait 3", src: "/images/gallery-3.jpg", file: "ella-chuku-portrait-3.jpg" },
+  { name: "Portrait 4", src: "/images/img1.jpg", file: "ella-chuku-portrait-4.jpg" },
+];
+
+/* "preview" is what shows on the card. "download" is the file people get.
+   Add the files to /public/media-kit/ (the Ink logo already exists). */
+const logos = [
+  { name: "Logo – Ink", preview: "/images/logo-2.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
+  { name: "Logo – Inkk", preview: "/images/logo-6.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
+  { name: "Logo – Inkkk", preview: "/images/logo-4.svg", download: "/images/logo-2.svg", file: "ella-chuku-logo-ink.svg", dark: false },
+];
+
+const usageRules = [
+  "Please do not crop, distort or apply filters to portraits.",
+  "Use the official logo files provided. Do not recreate or modify them.",
+  "Keep clear space around the logo equal to a quarter of its height.",
+];
+
+/* ------------------------------------------------------------------ */
+/*  Small pieces                                                        */
+/* ------------------------------------------------------------------ */
+
+const icon = {
+  width: 18,
+  height: 18,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const DownloadIcon = () => (
+  <svg {...icon}>
+    <path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14" />
+  </svg>
+);
+const CopyIcon = () => (
+  <svg {...icon}>
+    <rect x="9" y="9" width="11" height="11" rx="2" />
+    <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+  </svg>
+);
+const CheckIcon = () => (
+  <svg {...icon}>
+    <path d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+);
+const DocIcon = () => (
+  <svg {...icon} width={28} height={28}>
+    <path d="M7 3h7l5 5v13H7z" />
+    <path d="M14 3v5h5M10 13h6M10 17h6" />
+  </svg>
+);
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard blocked: nothing to do */
+    }
+  }
+
+  return (
+    <button type="button" className="mk-btn mk-btn-line" onClick={copy}>
+      {copied ? <CheckIcon /> : <CopyIcon />}
+      <span aria-live="polite">{copied ? "Copied" : label}</span>
+    </button>
+  );
+}
+
+function BioCard({
+  label,
+  text,
+  collapsible,
+}: {
+  label: string;
+  text: string;
+  collapsible: boolean;
+}) {
+  const [open, setOpen] = useState(!collapsible);
+  const paragraphs = text.split("\n\n");
+
+  return (
+    <article className="mk-bio">
+      <span className="mk-bio-label">{label}</span>
+      <div className={`mk-bio-text ${open ? "is-open" : ""}`}>
+        {paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+      <div className="mk-bio-actions">
+        {collapsible && (
+          <button
+            type="button"
+            className="mk-more"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+          >
+            {open ? "Show less" : "Show more"}
+          </button>
+        )}
+        <CopyButton text={text} label={`Copy ${label.toLowerCase()}`} />
+      </div>
+    </article>
+  );
+}
 
 interface ScrollRevealItemProps {
   children: ReactNode;
@@ -69,6 +236,10 @@ function ScrollRevealItem({
   );
 }
 
+/* ------------------------------------------------------------------ */
+/*  Existing editorial placeholder content                              */
+/* ------------------------------------------------------------------ */
+
 const mediaThemeCards = [
   {
     meta: "OPERATIONS & STRATEGY",
@@ -111,33 +282,39 @@ const insightNotes = [
   },
 ];
 
+/* ------------------------------------------------------------------ */
+/*  Page                                                                */
+/* ------------------------------------------------------------------ */
+
 export default function Media() {
   return (
     <>
       <section className="med-hero" aria-labelledby="med-hero-heading">
         <div className="wrap med-hero-grid">
           <div className="med-hero-main">
-            <span className="med-hero-kicker">Media &amp; Insights</span>
+            <span className="med-hero-kicker">Media Kit &amp; Insights</span>
             <h1 id="med-hero-heading">
-              Conversations, perspectives and ideas on <em>building better businesses.</em>
+              Everything you need, <em>in one place.</em>
             </h1>
             <p className="med-hero-lead">
-              Press features, interviews, podcasts, and written perspectives from
-              Ella Chuku on business operations strategy, events and
-              entertainment, venue management, and systems development.
+              Official portraits, logos, bios and the speaker kit for press,
+              events and partnerships, along with press features and written
+              perspectives from Ella Chuku on business operations strategy,
+              events and entertainment, venue management, and systems
+              development.
             </p>
             <div className="btns med-hero-btns">
-              <Link className="btn solid" href="/contact?type=Media">
+              <a className="btn solid" href="#speaker-kit">
+                Download speaker kit
+              </a>
+              <Link className="btn ghost" href="/contact?type=Media">
                 Media enquiries
               </Link>
-              <a className="btn ghost" href="#features">
-                Explore features
-              </a>
             </div>
           </div>
 
-          <aside className="med-hero-panel" aria-label="Editorial index">
-            <span className="med-hero-panel-kicker">Editorial &amp; Press</span>
+          <aside className="med-hero-panel" aria-label="Media kit index">
+            <span className="med-hero-panel-kicker">Media Kit</span>
             <h2>Voices from practice.</h2>
             <p>
               Insights drawn from 15+ years across A2Z Events, Future Now
@@ -146,28 +323,151 @@ export default function Media() {
 
             <ul className="med-hero-links">
               <li>
-                <a href="#features">
+                <a href="#speaker-kit">
                   <span>01</span>
-                  <strong>Media Features</strong>
+                  <strong>Speaker kit &amp; bios</strong>
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
-                <a href="#insights">
+                <a href="#assets">
                   <span>02</span>
-                  <strong>Articles &amp; Insights</strong>
+                  <strong>Portraits &amp; logos</strong>
                   <span aria-hidden="true">→</span>
                 </a>
               </li>
               <li>
-                <Link href="/contact?type=Media">
+                <a href="#features">
                   <span>03</span>
-                  <strong>Press &amp; Interview Requests</strong>
+                  <strong>Features &amp; articles</strong>
                   <span aria-hidden="true">→</span>
-                </Link>
+                </a>
               </li>
             </ul>
           </aside>
+        </div>
+      </section>
+
+      {/* Speaker kit */}
+      <section id="speaker-kit" className="mk-kit" aria-labelledby="mk-kit-heading">
+        <div className="wrap">
+          <div className="mk-kit-card">
+            <span className="mk-kit-icon">
+              <DocIcon />
+            </span>
+            <h2 id="mk-kit-heading">Speaker kit</h2>
+            <p>
+              A one-pager with bio, speaking topics, formats and past
+              engagements.
+            </p>
+            <div className="mk-kit-actions">
+              <a className="mk-btn mk-btn-solid" href={SPEAKER_KIT_PDF} download>
+                <DownloadIcon />
+                <span>Download speaker kit (PDF)</span>
+              </a>
+              {socialLinks
+                .filter((s) => s.href)
+                .map((s) => (
+                  <a
+                    key={s.label}
+                    className="mk-btn mk-btn-line"
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{s.label}</span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bios */}
+      <section className="mk-bios" aria-labelledby="mk-bios-heading">
+        <div className="wrap mk-bios-inner">
+          <span className="mk-kicker">Bios</span>
+          <h2 id="mk-bios-heading">Ready to copy &amp; paste</h2>
+          <div className="mk-bio-list">
+            {bios.map((b) => (
+              <BioCard key={b.key} label={b.label} text={b.text} collapsible={b.collapsible} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portraits + logos */}
+      <section id="assets" className="mk-assets" aria-labelledby="mk-photos-heading">
+        <div className="wrap">
+          <span className="mk-kicker mk-kicker-dark">Portraits</span>
+          <h2 id="mk-photos-heading">Official photos</h2>
+
+          <div className="mk-photo-grid">
+            {headshots.map((h) => (
+              <figure className="mk-photo" key={h.src}>
+                <div className="mk-photo-frame">
+                  <Image
+                    src={h.src}
+                    alt={`Ella Chuku — ${h.name}`}
+                    fill
+                    sizes="(max-width: 700px) 50vw, 25vw"
+                    style={{ objectFit: "cover", objectPosition: "center top" }}
+                  />
+                </div>
+                <figcaption>
+                  <span>{h.name}</span>
+                  <a
+                    href={h.src}
+                    download={h.file}
+                    className="mk-dl"
+                    aria-label={`Download ${h.name}`}
+                  >
+                    <DownloadIcon />
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <span className="mk-kicker mk-kicker-dark mk-sub">Brand assets</span>
+          <h2>Logos &amp; marks</h2>
+
+          <div className="mk-logo-grid">
+            {logos.map((l) => (
+              <figure className="mk-logo" key={l.name}>
+                <div className={`mk-logo-frame ${l.dark ? "is-dark" : ""}`}>
+                  <img src={l.preview} alt={l.name} className={l.dark ? "is-light" : ""} />
+                </div>
+                <figcaption>
+                  <span>{l.name}</span>
+                  <a
+                    href={l.download}
+                    download={l.file}
+                    className="mk-dl"
+                    aria-label={`Download ${l.name}`}
+                  >
+                    <DownloadIcon />
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Usage guidelines */}
+      <section className="mk-usage" aria-labelledby="mk-usage-heading">
+        <div className="wrap mk-usage-inner">
+          <h2 id="mk-usage-heading">Usage guidelines</h2>
+          <ul>
+            {usageRules.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+            <li>
+              For custom requests or high-resolution files, please{" "}
+              <Link href="/contact?type=Media">get in touch</Link>.
+            </li>
+          </ul>
         </div>
       </section>
 

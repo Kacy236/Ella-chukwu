@@ -87,7 +87,7 @@ const chapters = [
 ];
 
 const stats = [
-  { target: 15, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
+  { target: 20, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
   { target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
   { target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
   { target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
@@ -214,6 +214,8 @@ export default function Home() {
 />
   </div>
 </div>
+ {/* big floating bubble, desktop only */}
+  <span className="hero-bubble hero-bubble-xl" aria-hidden="true" />
 
             {/* Desktop only — hidden on mobile via CSS */}
             <div className="home-hero-kit-card">

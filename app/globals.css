@@ -4129,3 +4129,430 @@ body{
       linear-gradient(to bottom,transparent 0%,#000 4%,#000 62%,transparent 100%);
   }
 }
+@media(min-width:701px){
+  /* lift the image a little (keeps a small gap under the header) */
+  .home-hero-kit-visual{
+    padding-top:30px;               /* was 48px */
+  }
+
+  /* taller frame, so more of her is visible */
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(560px,82vh,720px); /* was 76vh / 660px max */
+  }
+
+  /* fade starts lower, so her torso stays visible */
+  .hero-cutout-frame{
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 74%,transparent 100%);
+    mask-image:
+      linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 74%,transparent 100%);
+  }
+
+  /* glass card sits lower */
+  .home-hero-kit-visual .home-hero-kit-card{
+    bottom:-84px;                   /* was -26px */
+  }
+}
+@media(min-width:701px){
+  /* room under the hero so the card is never clipped */
+  .home-hero-kit{
+    padding-bottom:96px !important;
+    overflow:visible;
+  }
+
+  /* fade the photo out before the trousers, the card covers the end of the fade */
+  .hero-cutout-frame{
+    -webkit-mask-image:
+      linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 64%,transparent 93%);
+    mask-image:
+      linear-gradient(to right,transparent 0%,#000 33%,#000 65%,transparent 100%),
+      linear-gradient(to bottom,transparent 0%,#000 5%,#000 64%,transparent 93%);
+  }
+
+  /* ---------- Glass card ---------- */
+  .home-hero-kit-visual .home-hero-kit-card{
+    left:-6%;
+    right:-2%;
+    bottom:-46px;
+    z-index:3;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    padding:24px 8px;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.28);
+    background:
+      radial-gradient(120% 160% at 0% 0%,rgba(180,83,60,.22) 0%,rgba(180,83,60,0) 55%),
+      linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.09) 100%);
+    -webkit-backdrop-filter:blur(22px) saturate(150%);
+    backdrop-filter:blur(22px) saturate(150%);
+    box-shadow:
+      0 24px 50px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 -1px 0 rgba(255,255,255,.1);
+    transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
+  }
+  .home-hero-kit-visual .home-hero-kit-card:hover{
+    transform:translateY(-4px);
+    box-shadow:
+      0 30px 60px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.6),
+      inset 0 -1px 0 rgba(255,255,255,.12);
+  }
+
+  .home-hero-kit-visual .home-hero-kit-card > div{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    padding:2px 26px;
+    border:0;
+  }
+  .home-hero-kit-visual .home-hero-kit-card > div + div{
+    border-left:1px solid rgba(233,223,208,.25);
+  }
+
+  /* label: small caps with a terracotta dot */
+  .home-hero-kit-visual .home-hero-kit-card span{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--font-montserrat),"Montserrat",sans-serif;
+    font-size:.66rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:rgba(233,223,208,.72);
+  }
+  .home-hero-kit-visual .home-hero-kit-card span::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--terra,#B4533C);
+    box-shadow:0 0 0 3px rgba(180,83,60,.28);
+    flex:0 0 auto;
+  }
+
+  /* name: serif, one tidy block */
+  .home-hero-kit-visual .home-hero-kit-card strong{
+    font-family:var(--serif),Georgia,serif;
+    font-size:1.12rem;
+    font-weight:400;
+    line-height:1.25;
+    color:#FFF6EC;
+    text-wrap:balance;
+  }
+}
+@media(min-width:701px){
+  .home-hero-kit-visual .home-hero-kit-card{
+    background:
+      radial-gradient(120% 160% at 0% 0%,rgba(180,83,60,.1) 0%,rgba(180,83,60,0) 55%),
+      linear-gradient(135deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 60%,rgba(255,255,255,.04) 100%);
+    -webkit-backdrop-filter:blur(5px) saturate(130%);
+    backdrop-filter:blur(5px) saturate(130%);
+    border-color:rgba(255,255,255,.34);
+    box-shadow:
+      0 18px 40px rgba(0,0,0,.28),
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 -1px 0 rgba(255,255,255,.12);
+  }
+
+  /* keeps the text readable over the photo now that the glass is clearer */
+  .home-hero-kit-visual .home-hero-kit-card span,
+  .home-hero-kit-visual .home-hero-kit-card strong{
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+  }
+  .home-hero-kit-visual .home-hero-kit-card span{
+    color:rgba(255,246,236,.9);
+  }
+}
+@media(min-width:701px){
+  .home-hero-kit-visual .home-hero-kit-card{
+    bottom:-86px;              /* was -46px */
+  }
+
+  /* more room under the hero so the lower card is not clipped */
+  .home-hero-kit{
+    padding-bottom:130px !important;
+  }
+}
+/* ---------- Big floating bubble beside the hero image (desktop) ---------- */
+.hero-bubble-xl{
+  display:none;
+}
+
+@media(min-width:701px){
+  .home-hero-kit-visual .hero-bubble-xl{
+    display:block;
+    width:clamp(140px,14vw,200px);
+    height:clamp(140px,14vw,200px);
+    top:34%;
+    right:-15%;              /* moves it left or right, touching her arm */
+    left:auto;
+    z-index:2;               /* over the photo, under the glass card */
+    animation:bubbleFloatXL 9s ease-in-out infinite;
+
+    /* clearer and glossier than the small bubbles */
+    background:
+      radial-gradient(circle at 50% 50%,
+        rgba(255,255,255,0) 55%,
+        rgba(233,223,208,.16) 76%,
+        rgba(255,255,255,.38) 100%);
+    border:1.5px solid rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(2px) saturate(150%);
+    backdrop-filter:blur(2px) saturate(150%);
+    box-shadow:
+      inset 0 0 26px rgba(255,255,255,.3),
+      inset 14px 0 28px rgba(180,83,60,.2),
+      inset -14px -6px 28px rgba(120,170,150,.22),
+      0 26px 46px rgba(0,0,0,.28);
+  }
+}
+
+@keyframes bubbleFloatXL{
+  0%,100%{transform:translate(0,0) scale(1,1)}
+  25%{transform:translate(-8px,-16px) scale(1.02,.98)}
+  50%{transform:translate(5px,-26px) scale(.98,1.02)}
+  75%{transform:translate(-4px,-10px) scale(1.01,.99)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-bubble-xl{animation:none}
+}
+@media(min-width:701px){
+  .home-hero-kit-visual .hero-bubble-xl{
+    right:8%;                  /* was -15%, bigger number moves it further into the image */
+    top:56%;
+    animation:bubbleFloatXL2 11s ease-in-out infinite;
+  }
+}
+
+@keyframes bubbleFloatXL2{
+  0%,100%{transform:translate(0,0) scale(1,1)}
+  25%{transform:translate(-26px,-20px) scale(1.03,.97)}
+  50%{transform:translate(-10px,-38px) scale(.97,1.03)}
+  75%{transform:translate(-34px,-12px) scale(1.02,.98)}
+}
+/* ---------- Media kit ---------- */
+.mk-kicker{
+  display:block;
+  margin-bottom:10px;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-size:.74rem;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:rgba(233,223,208,.7);
+}
+.mk-kicker-dark{color:var(--terra,#B4533C)}
+.mk-sub{margin-top:84px}
+
+/* buttons */
+.mk-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 22px;
+  border-radius:999px;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-size:.82rem;
+  font-weight:600;
+  letter-spacing:.04em;
+  cursor:pointer;
+  text-decoration:none;
+  transition:transform .25s ease,background .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.mk-btn:hover{transform:translateY(-2px)}
+.mk-btn-solid{
+  background:var(--terra,#B4533C);
+  color:#FFF6EC;
+  border:1px solid var(--terra,#B4533C);
+  box-shadow:0 12px 24px rgba(180,83,60,.28);
+}
+.mk-btn-line{
+  background:transparent;
+  color:inherit;
+  border:1px solid currentColor;
+  opacity:.9;
+}
+
+/* speaker kit card */
+.mk-kit{
+  padding:84px 0;
+  background:var(--sand,#E9DFD0);
+}
+.mk-kit-card{
+  max-width:760px;
+  margin:0 auto;
+  text-align:center;
+  color:var(--ink,#141210);
+}
+.mk-kit-icon{
+  display:inline-grid;
+  place-items:center;
+  width:72px;
+  height:72px;
+  margin-bottom:18px;
+  border-radius:50%;
+  color:var(--terra,#B4533C);
+  background:rgba(180,83,60,.12);
+}
+.mk-kit-card h2{margin:0 0 10px}
+.mk-kit-card p{margin:0 auto 28px;max-width:46ch;opacity:.75}
+.mk-kit-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+/* bios */
+.mk-bios{
+  padding:84px 0;
+  background:var(--forest,#2F4A3C);
+  color:var(--sand,#E9DFD0);
+}
+.mk-bios-inner{max-width:820px}
+.mk-bios h2{color:var(--sand,#E9DFD0);margin:0 0 30px}
+.mk-bio-list{display:grid;gap:18px}
+.mk-bio{
+  padding:28px 30px;
+  border-radius:20px;
+  border:1px solid rgba(233,223,208,.2);
+  background:rgba(233,223,208,.07);
+}
+.mk-bio-label{
+  display:block;
+  margin-bottom:14px;
+  font-family:var(--font-montserrat),"Montserrat",sans-serif;
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:rgba(233,223,208,.7);
+}
+.mk-bio-text p{margin:0 0 14px;line-height:1.7}
+.mk-bio-text:not(.is-open){
+  max-height:6.6em;
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);
+}
+.mk-bio-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-top:8px;
+}
+.mk-more{
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  font-weight:600;
+  font-size:.86rem;
+  color:#E6896F;
+}
+
+/* portraits + logos */
+.mk-assets{
+  padding:84px 0 96px;
+  background:var(--paper,#F4EEE3);
+  color:var(--ink,#141210);
+}
+.mk-assets h2{margin:0 0 30px}
+.mk-photo-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.mk-photo-frame{
+  position:relative;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  border-radius:14px;
+  background:#d9cfbf;
+}
+.mk-photo figcaption,
+.mk-logo figcaption{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 4px 0;
+  font-size:.86rem;
+  opacity:.8;
+}
+.mk-dl{
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  color:var(--terra,#B4533C);
+  transition:background .25s ease,color .25s ease;
+}
+.mk-dl:hover{background:var(--terra,#B4533C);color:#FFF6EC}
+
+.mk-logo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.mk-logo-frame{
+  display:grid;
+  place-items:center;
+  aspect-ratio:4/3;
+  padding:12%;
+  border-radius:16px;
+  border:1px solid rgba(20,18,16,.12);
+  background:var(--sand,#E9DFD0);
+}
+.mk-logo-frame.is-dark{background:var(--ink,#141210)}
+.mk-logo-frame img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.mk-logo-frame img.is-light{filter:brightness(0) invert(1) sepia(.18) saturate(.6)}
+
+/* usage guidelines */
+.mk-usage{
+  padding:72px 0;
+  background:var(--forest,#2F4A3C);
+  color:var(--sand,#E9DFD0);
+}
+.mk-usage-inner{max-width:720px}
+.mk-usage h2{text-align:center;color:var(--sand,#E9DFD0);margin:0 0 26px}
+.mk-usage ul{margin:0;padding-left:20px;display:grid;gap:12px;line-height:1.6}
+.mk-usage a{color:#E6896F;text-decoration:underline}
+
+@media(max-width:900px){
+  .mk-photo-grid{grid-template-columns:repeat(2,1fr)}
+  .mk-logo-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  .mk-kit,.mk-bios,.mk-assets{padding:60px 0}
+  .mk-bio{padding:22px 20px}
+  .mk-sub{margin-top:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  .mk-btn{transition:none}
+}
+/* bigger photos: remove the default figure margins */
+.mk-photo,
+.mk-logo{
+  margin:0;
+}
+
+.mk-photo-grid{
+  gap:22px;
+}
+
+.mk-photo-frame{
+  aspect-ratio:3/4;
+  border-radius:16px;
+}

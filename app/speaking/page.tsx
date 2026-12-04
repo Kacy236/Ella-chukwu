@@ -201,40 +201,6 @@ export default function Speaking() {
         </div>
       </section>
 
-      <section className="profile spk-topics-band" aria-labelledby="spk-topics-heading">
-        <div className="wrap">
-          <div className="spk-section-head">
-            <div>
-              <span className="section-kicker">Keynotes &amp; Sessions</span>
-              <h2 id="spk-topics-heading">Speaking topics</h2>
-            </div>
-            <p className="spk-section-lead">
-              Tailored to your audience’s stage of growth—from operational
-              foundations to high-stakes execution.
-            </p>
-          </div>
-
-          <ol className="spk-topic-list">
-            {speaking.topics.map((t, idx) => (
-              <li key={t}>
-                <ScrollRevealItem index={idx} delayMs={80}>
-                  <div className="spk-topic-row">
-                    <span className="spk-topic-num">0{idx + 1}</span>
-                    <span className="spk-topic-title">{t}</span>
-                    <Link
-                      className="spk-topic-cta"
-                      href={`/contact?topic=${encodeURIComponent(t)}#book`}
-                    >
-                      Inquire <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </ScrollRevealItem>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className="spk-formats-band" aria-labelledby="spk-formats-heading">
         <div className="wrap">
           <div className="spk-section-head">

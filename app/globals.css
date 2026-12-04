@@ -3978,7 +3978,7 @@ body{
   }
   .hero-cutout-frame{
     -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);
   }
 }
 @media(max-width:700px){
@@ -4792,5 +4792,99 @@ body{
 @media (max-width: 860px){
   .home-hero-kit .home-hero-kit-visual .home-hero-kit-card{
     display:none !important;
+  }
+}
+/* ---------- Text colours and spacing from the design ---------- */
+.home-hero-kit-eyebrow {
+  color: #C8B88C;
+}
+
+.home-hero-kit-mantra {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.2vw, 2.15rem);
+  line-height: 1.35;
+  color: #CDBF98;
+  max-width: 24em;
+}
+
+.home-hero-kit-actions {
+  margin-top: 40px;
+}
+
+/* ---------- Buttons: peach primary, grey-green glass secondary ---------- */
+.home-hero-kit-actions .btn.solid {
+  background: linear-gradient(120deg, #F7ECE2 0%, #F3D3C6 100%);
+  color: #2a1f1a;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.home-hero-kit-actions .btn.ghost {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12) 0%, rgba(150, 170, 155, 0.34) 100%);
+  color: #F3EBDD;
+  border-color: rgba(233, 223, 208, 0.5);
+}
+
+/* ---------- Image: closer crop, head to chest, soft fade at the bottom ---------- */
+.hero-cutout::before {
+  display: none; /* removes the blurred "ELLA" word */
+}
+
+.home-hero-kit-visual .hero-cutout {
+  height: clamp(560px, 82vh, 720px);
+}
+
+.hero-cutout-img {
+  transform: scale(1.45);
+  transform-origin: 50% 0%;
+}
+
+.hero-cutout-frame {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 25%, #000 75%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 5%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---------- Mobile hero image fade & framing ---------- */
+@media (max-width: 767px) {
+  .home-hero-kit-visual .hero-cutout {
+    position: relative;
+    height: clamp(360px, 54vh, 480px);
+  }
+
+  .hero-cutout-img {
+    transform: scale(1.25);
+    transform-origin: 50% 0%;
+  }
+
+  /* Stronger bottom & edge fade on mobile */
+  .hero-cutout-frame {
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 -14%, #000 66%, transparent 100%),
+      linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  /* Optional background-color blend overlay if mask support or contrast needs extra softening */
+  .hero-cutout-frame::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(18, 22, 19, 0) 0%,
+      rgba(18, 22, 19, 0.85) 100%
+    );
   }
 }

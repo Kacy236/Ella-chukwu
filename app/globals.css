@@ -4715,17 +4715,7 @@ body{
     radial-gradient(70% 55% at 40% 108%, rgba(38,48,28,.60) 0%, rgba(38,48,28,0) 70%),
     linear-gradient(135deg, rgba(255,255,255,.26) 0%, rgba(255,255,255,.14) 55%, rgba(255,255,255,.20) 100%) !important;
 }
-@media (max-width: 860px){
-  section.hero.home-hero-kit{
-    background:
-      /* khaki glow, top-left, fixed pixel size so it doesn't stretch on a tall hero */
-      radial-gradient(520px 460px at 0% 0%, rgba(178,168,128,.95) 0%, rgba(128,134,104,.55) 38%, rgba(47,74,60,0) 100%),
-      /* near-black, bottom-right */
-      radial-gradient(520px 520px at 100% 100%, rgba(10,12,10,.85) 0%, rgba(10,12,10,0) 100%),
-      linear-gradient(160deg, #2d4b3c 0%, #243a2f 48%, #131a15 100%) !important;
-    background-repeat:no-repeat !important;
-  }
-}
+
 .home-hero-kit-visual .home-hero-kit-card{
   display:flex !important;
   flex-direction:column;

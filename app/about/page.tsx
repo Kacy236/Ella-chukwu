@@ -244,10 +244,12 @@ export default function About() {
           <ScrollRevealItem className="editorial-content" index={1}>
             <h2>More than a title. A standard of execution.</h2>
             <p className="drop-cap">
-              Ella Chuku is a Business Operations Strategist, Events &amp; Entertainment Consultant, Venue Management Expert and Systems Development Specialist with over 15 years of professional experience spanning business operations, enterprise development, hospitality and the events industry.
+              Ella Chuku is a seasoned Event Operations and Venue Management Professional with over 20 years of experience managing large-scale corporate, entertainment, institutional and international events.
+She specialises in venue and facility management, event planning, logistics, project coordination, vendor management, stakeholder engagement and team leadership. Her experience includes major events such as The Headies Awards, MTN at 10, Mark Zuckerberg and Sundar Pichai’s visits to Lagos, and the EU-Nigeria Business Summit.
             </p>
             <p>
-              Since 2007, she has helped businesses move beyond ideas into structured, sustainable and efficiently managed enterprises as Principal Consultant at A2Z Events (All To Zilch Events) and Managing Partner at Future Now Innovations &amp; Concepts.
+              She has worked with prominent venues including Landmark Centre, The National Theatre, Hard Rock Lagos and the International Conference Centre, Awka.
+Ella is recognised for her strong organisational leadership, strategic coordination and commitment to operational excellence, ensuring seamless event execution and exceptional venue management.
             </p>
             <p className="editorial-sig">— {site.name}</p>
           </ScrollRevealItem>

@@ -4880,3 +4880,119 @@ body{
     );
   }
 }
+/* ---------- Hero image: no fading, smaller ---------- */
+.hero-cutout-frame{
+  -webkit-mask-image:none !important;
+  mask-image:none !important;
+}
+.hero-cutout-img{
+  filter:none;                    /* removes the soft drop shadow too */
+}
+
+@media(min-width:701px){
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(460px,66vh,580px);   /* was up to 720px */
+  }
+  .hero-cutout-img{
+    transform:scale(1);               /* was 1.45 */
+    transform-origin:50% 0%;
+  }
+}
+
+@media(max-width:700px){
+  .hero-cutout-img{
+    transform:scale(1);
+  }
+}
+@media(min-width:701px){
+  /* move the image down, away from the header */
+  .home-hero-kit-visual{
+    padding-top:80px;
+  }
+
+  /* crop in just a little */
+  .hero-cutout-img{
+    transform:scale(1.22);
+    transform-origin:40% 0%;
+  }
+}
+@media(min-width:701px){
+  /* bigger image */
+  .home-hero-kit-visual .hero-cutout{
+    height:clamp(560px,70vh,600px);
+  }
+  .hero-cutout-img{
+    transform:scale(1.18);            /* was 1.12 */
+    transform-origin:60% 10%;
+  }
+
+  /* fade only the bottom of the image, sides stay untouched */
+  .hero-cutout-frame{
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%) !important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 70%,transparent 100%) !important;
+  }
+
+  /* glass card narrower than the image, centred near the bottom */
+  .home-hero-kit-visual .home-hero-kit-card{
+    left:9%;
+    right:9%;
+    bottom:14px;
+    padding:12px 18px;
+    border-radius:18px;
+  }
+  .home-hero-kit-visual .hero-card-eyebrow{
+    font-size:.6rem;
+    letter-spacing:.12em;
+    line-height:1.35;
+  }
+  .home-hero-kit-visual .hero-card-desc{
+    font-size:.82rem;
+    line-height:1.35;
+    margin-top:5px;
+  }
+}
+@media(min-width:701px){
+
+  /* ---------- Card label: one clean accent line instead of an underline per wrapped line ---------- */
+  .home-hero-kit-visual .home-hero-kit-card .hero-card-eyebrow{
+    position:relative;
+    display:block;
+    padding:0 0 11px 20px;
+    text-decoration:none;
+    border-bottom:0;
+    box-shadow:none;
+    background-image:none;
+  }
+  /* the dot stays at the top left */
+  .home-hero-kit-visual .home-hero-kit-card .hero-card-eyebrow::before{
+    position:absolute;
+    left:0;
+    top:.2em;
+    margin:0;
+  }
+  /* short terracotta line under the whole label */
+  .home-hero-kit-visual .home-hero-kit-card .hero-card-eyebrow::after{
+    content:"";
+    position:absolute;
+    left:20px;
+    bottom:0;
+    width:42px;
+    height:2px;
+    border-radius:2px;
+    background:var(--terra,#B4533C);
+  }
+
+  /* ---------- Text block: bottom edge lines up with the bottom of the card ---------- */
+  .home-hero-kit-grid{
+    align-items:end;
+  }
+  .home-hero-kit-copy{
+    align-self:end;
+    padding-bottom:24px;      /* same as the card's bottom:24px */
+  }
+}
+@media(min-width:1280px){
+  html.is-mac .wrap{
+    max-width:1500px;
+  }
+}

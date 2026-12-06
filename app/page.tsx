@@ -203,7 +203,7 @@ export default function Home() {
             <div className="portrait home-hero-kit-portrait hero-cutout">
   <div className="hero-cutout-frame">
     <Image
-  src="/images/hero2.webp"
+  src="/images/hero.svg"
   alt={`Portrait of ${site.name}`}
   fill
   priority
@@ -249,31 +249,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Intro + story */}
-      <section className="editorial-story">
-        <div className="wrap editorial-grid">
-          <Reveal variant="image" className="editorial-media">
-            <Image
-              src="/images/img2.jpg"
-              alt="Ella Chuku — Business Operations Strategist and Consultant"
-              fill
-              sizes="(max-width: 900px) 100vw, 42vw"
-              style={{ objectFit: "cover", objectPosition: "center top" }}
-            />
-          </Reveal>
-          <Reveal className="editorial-content" index={1}>
-            <h2>Professional Summary</h2>
-            <p className="drop-cap">
-              Ella Chuku is a seasoned Event Operations and Venue Management Professional with over 20 years of experience managing large-scale corporate, entertainment, institutional and international events.
-She specialises in venue and facility management, event planning, logistics, project coordination, vendor management, stakeholder engagement and team leadership. Her experience includes major events such as The Headies Awards, MTN at 10, Mark Zuckerberg and Sundar Pichai’s visits to Lagos, and the EU-Nigeria Business Summit.
-            </p>
-            <p>
-              She has worked with prominent venues including Landmark Centre, The National Theatre, Hard Rock Lagos and the International Conference Centre, Awka.
-Ella is recognised for her strong organisational leadership, strategic coordination and commitment to operational excellence, ensuring seamless event execution and exceptional venue management.
-            </p>
-            <div className="btns">
-              <Link className="btn solid" href="/about">Read Ella’s profile</Link>
+      {/* Expertise */}
+      <section>
+        <div className="wrap">
+          <Reveal className="home-kit-head">
+            <div>
+              <span className="home-ledger-kicker">Where Experience Meets Strategy</span>
+              <h2>Areas of expertise</h2>
             </div>
+          </Reveal>
+          <div className="grid4 home-kit-grid4">
+            {expertise.map((s, i) => (
+              <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
+                <span className={`home-kit-icon home-kit-icon-${s.tone}`}>{s.icon}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* By the numbers */}
+      <section className="by-numbers ruled">
+        <div className="wrap">
+          <p className="by-num-kicker">By the numbers</p>
+          <Reveal variant="fade" className="by-num-grid">
+            {stats.map((st) => (
+              <CountUpStat
+                key={st.label}
+                target={st.target}
+                suffix={st.suffix}
+                label={st.label}
+                duration={st.duration}
+              />
+            ))}
           </Reveal>
         </div>
       </section>
@@ -305,26 +315,6 @@ Ella is recognised for her strong organisational leadership, strategic coordinat
         </div>
       </section>
 
-      {/* Expertise */}
-      <section>
-        <div className="wrap">
-          <Reveal className="home-kit-head">
-            <div>
-              <span className="home-ledger-kicker">Where Experience Meets Strategy</span>
-              <h2>Areas of expertise</h2>
-            </div>
-          </Reveal>
-          <div className="grid4 home-kit-grid4">
-            {expertise.map((s, i) => (
-              <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
-                <span className={`home-kit-icon home-kit-icon-${s.tone}`}>{s.icon}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Chapters */}
       <section className="chapters-band ruled">
@@ -359,103 +349,6 @@ Ella is recognised for her strong organisational leadership, strategic coordinat
         </div>
       </section>
 
-      {/* By the numbers */}
-      <section className="by-numbers ruled">
-        <div className="wrap">
-          <p className="by-num-kicker">By the numbers</p>
-          <Reveal variant="fade" className="by-num-grid">
-            {stats.map((st) => (
-              <CountUpStat
-                key={st.label}
-                target={st.target}
-                suffix={st.suffix}
-                label={st.label}
-                duration={st.duration}
-              />
-            ))}
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Organisations */}
-      <section className="ruled">
-        <div className="wrap">
-          <Reveal className="home-kit-head">
-            <div>
-              <span className="home-ledger-kicker">Leadership &amp; Practice</span>
-              <h2>Organisations</h2>
-              <p className="org-lead">
-                Two practices, one standard of execution: structure, strategy and systems applied across events, hospitality and enterprise.
-              </p>
-            </div>
-            <Link className="btn ghost-dark" href="/about#organisations">View leadership profile</Link>
-          </Reveal>
-
-          <div className="org-grid">
-            {orgProfiles.map((o, i) => {
-              const href = organisations.find((x) => x.name.includes(o.key))?.href;
-              return (
-                <Reveal as="article" className="org-panel" key={o.name} index={i}>
-                  <h3>{o.name}</h3>
-                  <div className="org-role">{o.role}</div>
-                  <p className="org-tagline">{o.tagline}</p>
-                  <p className="org-text">{o.text}</p>
-
-                  <ul className="chips org-chips" aria-label={`${o.name} focus areas`}>
-                    {o.focus.map((f) => (
-                      <li key={f}>{f}</li>
-                    ))}
-                  </ul>
-
-                  <dl className="org-ella">
-                    <dt>Ella’s role</dt>
-                    <dd>{o.ella}</dd>
-                  </dl>
-
-                  <div className="org-link">
-                    {href ? (
-                      <a href={href} target="_blank" rel="noopener noreferrer">Visit website →</a>
-                    ) : (
-                      <Link href="/contact">Enquire about {o.key} →</Link>
-                    )}
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Portrait gallery */}
-      <section className="portrait-gallery ruled">
-        <div className="wrap">
-          <Reveal className="gallery-head">
-            <h2>The Portrait Gallery</h2>
-            <span className="gallery-label">Selected frames</span>
-          </Reveal>
-          <div className="gallery-mosaic">
-            {galleryFrames.map((frame, i) => (
-              <Reveal
-                as="figure"
-                variant="image"
-                className={`gallery-frame gallery-${frame.slot}`}
-                key={frame.slot}
-                index={i}
-                step={110}
-              >
-                <Image
-                  src={frame.src}
-                  alt={frame.alt}
-                  fill
-                  sizes={frame.sizes}
-                  className="gallery-img"
-                  style={{ objectFit: "cover", objectPosition: frame.position }}
-                />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Speaking */}
       <section className="speaking-band">

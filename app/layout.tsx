@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={montserrat.variable}
+      suppressHydrationWarning
       style={
         {
           "--serif": '"Athina", Georgia, serif',
@@ -28,6 +29,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         } as React.CSSProperties
       }
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function () {
+                var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+                var isMac = /mac/i.test(p) && !(navigator.maxTouchPoints > 1);
+                if (isMac) document.documentElement.classList.add("is-mac");
+              })();
+            `,
+          }}
+        />
+      </head>
       <body>
         <Header />
         <main>{children}</main>

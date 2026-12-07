@@ -59,7 +59,7 @@ const LeadershipIcon = (
 
 const expertise: { icon: ReactNode; tone: string; title: string; text: string }[] = [
   { icon: StrategyIcon, tone: "terra", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
-  { icon: SystemsIcon, tone: "forest", title: "Business Operations & Systems", text: "Building the operational foundations that help businesses scale sustainably." },
+  { icon: SystemsIcon, tone: "forest", title: "Business Operations & Venue Management", text: "Building the operational foundations that help businesses scale sustainably." },
   { icon: EventsIcon, tone: "ink", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
   { icon: LeadershipIcon, tone: "warm", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
 ];
@@ -87,11 +87,11 @@ const chapters = [
 ];
 
 const stats = [
-  { prefix: "", target: 20, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
-  { prefix: "", target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
-  { prefix: "", target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
-  { prefix: "", target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
   { prefix: "₦", target: 6, suffix: "B", label: "Revenue generated within the first year of business (venue management)", duration: 1200 },
+  { target: 20, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
+  { target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
+  { target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
+  { target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
 ];
 const galleryFrames = [
   { slot: "lead", src: "/images/gallery-1.jpg", alt: "Ella Chuku portrait — lead frame", position: "center top", sizes: "(max-width: 860px) 100vw, 52vw" },

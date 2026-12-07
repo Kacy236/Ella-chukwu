@@ -5026,4 +5026,55 @@ body{
   .by-num-grid > :nth-child(5) {
     max-width: 100%;
   }
+}.by-num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; /* keep your existing gap */
+}
+
+/* 1st item (₦6B) centered above the 4 items below */
+.by-num-grid > :nth-child(1) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  max-width: 360px;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+  .by-num-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+  .by-num-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .by-num-grid > :nth-child(1) {
+    max-width: 100%;
+  }
+}
+.by-num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Row 1: ₦6B centered on its own line above the other 4 */
+.by-num-grid > :first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  max-width: 420px;
+}
+
+/* Row 2: items 2, 3, 4, and 5 stay together on a single 4-column line */
+.by-num-grid > :nth-child(n + 2) {
+  grid-column: span 1;
+  min-width: 0;
+  text-align: center;
 }

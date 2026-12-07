@@ -87,12 +87,12 @@ const chapters = [
 ];
 
 const stats = [
-  { target: 20, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
-  { target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
-  { target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
-  { target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
+  { prefix: "", target: 20, suffix: "+", label: "Years in leadership & execution", duration: 1300 },
+  { prefix: "", target: 500, suffix: "+", label: "Events & activations delivered", duration: 1600 },
+  { prefix: "", target: 120, suffix: "+", label: "Businesses & teams structured", duration: 1500 },
+  { prefix: "", target: 10, suffix: "+", label: "Venues managed", duration: 1200 },
+  { prefix: "₦", target: 6, suffix: "B", label: "Revenue generated within the first year of business (venue management)", duration: 1200 },
 ];
-
 const galleryFrames = [
   { slot: "lead", src: "/images/gallery-1.jpg", alt: "Ella Chuku portrait — lead frame", position: "center top", sizes: "(max-width: 860px) 100vw, 52vw" },
   { slot: "side-top", src: "/images/gallery-2.jpg", alt: "Ella Chuku — executive portrait", position: "center top", sizes: "(max-width: 860px) 100vw, 46vw" },
@@ -270,7 +270,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* By the numbers */}
+{/* By the numbers */}
       <section className="by-numbers ruled">
         <div className="wrap">
           <p className="by-num-kicker">By the numbers</p>
@@ -278,6 +278,7 @@ export default function Home() {
             {stats.map((st) => (
               <CountUpStat
                 key={st.label}
+                prefix={st.prefix}
                 target={st.target}
                 suffix={st.suffix}
                 label={st.label}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 interface CountUpStatProps {
+  prefix?: string;
   target: number;
   suffix?: string;
   label: string;
@@ -10,6 +11,7 @@ interface CountUpStatProps {
 }
 
 export default function CountUpStat({
+  prefix = "",
   target,
   suffix = "+",
   label,
@@ -74,6 +76,7 @@ export default function CountUpStat({
   return (
     <div className="by-num-item" ref={ref}>
       <div className="by-num-val">
+        {prefix}
         {count.toLocaleString()}
         {suffix}
       </div>

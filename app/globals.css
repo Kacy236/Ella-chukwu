@@ -4996,3 +4996,34 @@ body{
     max-width:1500px;
   }
 }
+.by-num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem; /* keep your existing gap */
+}
+
+/* 5th item centered in the middle underneath the first 4 */
+.by-num-grid > :nth-child(5) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  text-align: center;
+  max-width: 360px; /* keeps the longer label from stretching too wide */
+}
+
+/* Tablet breakpoint */
+@media (max-width: 900px) {
+  .by-num-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 600px) {
+  .by-num-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .by-num-grid > :nth-child(5) {
+    max-width: 100%;
+  }
+}

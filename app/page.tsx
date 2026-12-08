@@ -5,6 +5,7 @@ import { site, organisations, mediaFeatures, products } from "@/lib/content";
 import CountUpStat from "@/components/CountUpStat";
 import Reveal from "@/components/Reveal";
 import { Cta } from "@/components/Parts";
+import ExpertiseProof from "@/components/ExpertiseProof";
 
 const iconProps = {
   width: 28,
@@ -57,11 +58,11 @@ const LeadershipIcon = (
   </svg>
 );
 
-const expertise: { icon: ReactNode; tone: string; title: string; text: string }[] = [
-  { icon: StrategyIcon, tone: "terra", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
-  { icon: SystemsIcon, tone: "forest", title: "Business Operations & Venue Management", text: "Building the operational foundations that help businesses scale sustainably." },
-  { icon: EventsIcon, tone: "ink", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
-  { icon: LeadershipIcon, tone: "warm", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
+const expertise: { id: string; icon: ReactNode; tone: string; title: string; text: string }[] = [
+  { id: "strategy", icon: StrategyIcon, tone: "terra", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
+  { id: "operations", icon: SystemsIcon, tone: "forest", title: "Business Operations & Venue Management", text: "Building the operational foundations that help businesses scale sustainably." },
+  { id: "events", icon: EventsIcon, tone: "ink", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
+  { id: "leadership", icon: LeadershipIcon, tone: "warm", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
 ];
 
 /* Client logos for the sliding strip.
@@ -258,15 +259,7 @@ export default function Home() {
               <h2>Areas of expertise</h2>
             </div>
           </Reveal>
-          <div className="grid4 home-kit-grid4">
-            {expertise.map((s, i) => (
-              <Reveal as="article" className="svc home-kit-svc" key={s.title} index={i} step={110}>
-                <span className={`home-kit-icon home-kit-icon-${s.tone}`}>{s.icon}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </Reveal>
-            ))}
-          </div>
+          <ExpertiseProof items={expertise} />
         </div>
       </section>
 

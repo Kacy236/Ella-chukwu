@@ -42,9 +42,9 @@ export const proofOfWork: Record<string, ProofEntry[]> = {
 
   /* Events, Entertainment & Hospitality */
   events: [
-    { name: "MTN at 10", logo: "", href: "" },
-    { name: "The Headies", logo: "", href: "" },
-    { name: "Climate Action African Forum (CAAF)", logo: "", href: "" },
+    { name: "MTN at 10", logo: "/images/mtn.png", href: "https://www.vanguardngr.com/2011/09/d%E2%80%99banj-whizkid-naeto-c-rock-mtn-10-concert/amp/" },
+    { name: "The Headies", logo: "/images/headies.png", href: "https://theheadies.com/" },
+    { name: "Climate Action African Forum (CAAF)", logo: "/images/climate.png", href: "https://www.premiumtimesng.com/news/705529-caaf24-advocates-seek-financial-technological-support-for-climate-action.html?tztc=1" },
     { name: "Anambra State Investment Summit", logo: "/images/logo-1.png", href: "https://www.instagram.com/reel/Cyu8Zg_s9mI/?cnvx=NWN5YmV5MGxlY2dz" },
     { name: "EU-Nigerian Business Summit", logo: "", href: "" },
     { name: "Dave in Lagos", logo: "", href: "" },

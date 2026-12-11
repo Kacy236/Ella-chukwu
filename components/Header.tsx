@@ -9,7 +9,7 @@ const primary = nav.slice(0, 5); // Home, About, Expertise, Speaking, Media
 const more = nav.slice(5); // Books & Resources, Contact
 
 // Pages that open on a dark hero: header starts transparent with light text
-const darkHeroPages = ["/", "/about", "/expertise", "/speaking", "/media", "/books", "/contact"];
+const darkHeroPages = ["/", "/about", "/expertise", "/events", "/media", "/books", "/contact"];
 // Pages that open on a light hero: header floats on top but stays light
 const lightHeroPages = [""];
 

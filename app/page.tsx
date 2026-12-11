@@ -60,7 +60,7 @@ const LeadershipIcon = (
 
 const expertise: { id: string; icon: ReactNode; tone: string; title: string; text: string }[] = [
   { id: "strategy", icon: StrategyIcon, tone: "terra", title: "Business Strategy & Enterprise Development", text: "Turning business ideas into structured, viable and sustainable enterprises." },
-  { id: "operations", icon: SystemsIcon, tone: "forest", title: "Business Operations & Venue Management", text: "Building the operational foundations that help businesses scale sustainably." },
+  { id: "operations", icon: SystemsIcon, tone: "forest", title: "Business Operations, Venue Management & Events Strategist.", text: "Building the operational foundations that help businesses scale sustainably." },
   { id: "events", icon: EventsIcon, tone: "ink", title: "Events, Entertainment & Hospitality", text: "Strategic and operational perspectives for events and hospitality." },
   { id: "leadership", icon: LeadershipIcon, tone: "warm", title: "Leadership & Organisational Development", text: "Helping leaders build teams, structures and systems that execute." },
 ];
@@ -84,7 +84,7 @@ const chapters = [
   { number: "01", kicker: "Operations & Systems", title: "The Strategist", summary: "Structuring workflows, governance and scalable operating systems.", href: "/about", image: "/images/img3.jpg", alt: "Ella Chuku advising on business operations and strategy" },
   { number: "02", kicker: "Events & Entertainment", title: "The Consultant", summary: "Leading production and experiential delivery through A2Z Events.", href: "/about", image: "/images/img4.jpg", alt: "Ella Chuku overseeing events and entertainment execution" },
   { number: "03", kicker: "Spaces & Hospitality", title: "The Venue Expert", summary: "Managing high-traffic venues with disciplined standards.", href: "/about", image: "/images/img5.jpg", alt: "Ella Chuku in a venue management setting" },
-  { number: "04", kicker: "Speaking & Advisory", title: "The Voice", summary: "Keynotes, workshops and executive guidance.", href: "/speaking", image: "/images/img6.jpg", alt: "Ella Chuku speaking and advising leaders" },
+  { number: "04", kicker: "Speaking & Advisory", title: "The Voice", summary: "Keynotes, workshops and executive guidance.", href: "/events", image: "/images/img6.jpg", alt: "Ella Chuku speaking and advising leaders" },
 ];
 
 const stats = [
@@ -137,6 +137,34 @@ const tiltedPillars = [
   { label: "Systems Development", tone: "ink", rot: "4deg", offsetX: "12px", align: "center" },
 ];
 
+const iconStroke = {
+  width: 24,
+  height: 24,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+const InstagramIcon = (
+  <svg {...iconStroke}>
+    <rect x="2" y="2" width="20" height="20" rx="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <path d="M17.5 6.5h.01" />
+  </svg>
+);
+
+const LinkedInIcon = (
+  <svg {...iconStroke}>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+    <rect x="2" y="9" width="4" height="12" />
+    <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
 /* Pill card — rendered twice: under the hero image on mobile,
    and in the stack band on desktop. CSS shows only one at a time. */
 function PillCard() {
@@ -171,6 +199,7 @@ function PillCard() {
   );
 }
 
+
 export default function Home() {
   return (
     <>
@@ -192,7 +221,7 @@ export default function Home() {
 
             <div className="btns home-hero-kit-actions">
               <Link className="btn solid" href="/about">About Ella</Link>
-              <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+              <Link className="btn ghost" href="/events#book">Invite Ella to speak</Link>
 
               <span className="hero-bubble hero-bubble-lg" aria-hidden="true" />
               <span className="hero-bubble hero-bubble-md" aria-hidden="true" />
@@ -310,40 +339,6 @@ export default function Home() {
       </section>
 
 
-      {/* Chapters */}
-      <section className="chapters-band ruled">
-        <div className="wrap">
-          <Reveal className="chapters-head">
-            <h2>One career, multiple disciplines of impact.</h2>
-          </Reveal>
-          <div className="chapters-grid">
-            {chapters.map((ch, i) => (
-              <article className="chapter-item" key={ch.title}>
-                <Reveal variant="image" index={i % 2}>
-                  <Link className="chapter-media" href={ch.href} aria-label={`${ch.number} ${ch.title} — ${ch.kicker}`}>
-                    <Image
-                      src={ch.image}
-                      alt={ch.alt}
-                      fill
-                      sizes="(max-width: 860px) 100vw, 50vw"
-                      className="chapter-img"
-                      style={{ objectFit: "cover", objectPosition: "center top" }}
-                    />
-                    <span className="chapter-card-num" aria-hidden="true">{ch.number}</span>
-                  </Link>
-                </Reveal>
-                <Reveal className="chapter-body" index={(i % 2) + 1}>
-                  <h3><Link className="chapter-title-link" href={ch.href}>{ch.title}</Link></h3>
-                  <div className="chapter-kicker">{ch.kicker}</div>
-                  <p className="chapter-summary">{ch.summary}</p>
-                </Reveal>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
       {/* Speaking */}
       <section className="speaking-band">
         <div className="wrap">
@@ -355,8 +350,8 @@ export default function Home() {
             <Reveal index={1}>
               <p>Practical insights on business structure, operational excellence and sustainable growth.</p>
               <div className="btns">
-                <Link className="btn solid" href="/speaking">Explore all topics</Link>
-                <Link className="btn ghost" href="/speaking#book">Invite Ella to speak</Link>
+                <Link className="btn solid" href="/events">Explore all topics</Link>
+                <Link className="btn ghost" href="/events#book">Invite Ella to speak</Link>
               </div>
             </Reveal>
           </div>
@@ -429,9 +424,23 @@ export default function Home() {
       )}
 
       <Cta
-  title="Have a project, speaking invitation or partnership in mind?"
-  buttons={[{ href: "/contact", label: "Work with Ella" }]}
-/>
+        title="Have a project, speaking invitation or partnership in mind?"
+        buttons={[
+          { href: "/contact", label: "Work with Ella" },
+          {
+            href: "https://www.instagram.com/YOUR_HANDLE",
+            label: InstagramIcon,
+            ariaLabel: "Ella Chuku on Instagram",
+            iconOnly: true,
+          },
+          {
+            href: "https://www.linkedin.com/in/YOUR_PROFILE",
+            label: LinkedInIcon,
+            ariaLabel: "Ella Chuku on LinkedIn",
+            iconOnly: true,
+          },
+        ]}
+      />
     </>
   );
 }

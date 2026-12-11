@@ -154,6 +154,13 @@ const bioHighlights = [
   },
 ];
 
+const chapters = [
+  { number: "01", kicker: "Operations & Systems", title: "The Strategist", summary: "Structuring workflows, governance and scalable operating systems.", href: "#long-version-heading", image: "/images/img3.jpg", alt: "Ella Chuku advising on business operations and strategy" },
+  { number: "02", kicker: "Events & Entertainment", title: "The Consultant", summary: "Leading production and experiential delivery through A2Z Events.", href: "/events#events", image: "/images/img4.jpg", alt: "Ella Chuku overseeing events and entertainment execution" },
+  { number: "03", kicker: "Spaces & Hospitality", title: "The Venue Expert", summary: "Managing high-traffic venues with disciplined standards.", href: "/events", image: "/images/img5.jpg", alt: "Ella Chuku in a venue management setting" },
+  { number: "04", kicker: "Speaking & Advisory", title: "The Voice", summary: "Keynotes, workshops and executive guidance.", href: "/events#book", image: "/images/img6.jpg", alt: "Ella Chuku speaking and advising leaders" },
+];
+
 const careerMilestones = [
   {
     period: "Since 2007",
@@ -255,6 +262,38 @@ Ella is recognised for her strong organisational leadership, strategic coordinat
           </ScrollRevealItem>
         </div>
       </section>
+
+      <section className="chapters-band ruled">
+  <div className="wrap">
+    <div className="chapters-head">
+      <h2>One career, multiple disciplines of impact.</h2>
+    </div>
+    <div className="chapters-grid">
+      {chapters.map((ch, i) => (
+        <article className="chapter-item" key={ch.title}>
+          <ScrollRevealItem index={i % 2}>
+            <Link className="chapter-media" href={ch.href} aria-label={`${ch.number} ${ch.title} — ${ch.kicker}`}>
+              <Image
+                src={ch.image}
+                alt={ch.alt}
+                fill
+                sizes="(max-width: 860px) 100vw, 50vw"
+                className="chapter-img"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+              />
+              <span className="chapter-card-num" aria-hidden="true">{ch.number}</span>
+            </Link>
+          </ScrollRevealItem>
+          <ScrollRevealItem className="chapter-body" index={(i % 2) + 1}>
+            <h3><Link className="chapter-title-link" href={ch.href}>{ch.title}</Link></h3>
+            <div className="chapter-kicker">{ch.kicker}</div>
+            <p className="chapter-summary">{ch.summary}</p>
+          </ScrollRevealItem>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
       <section className="long-version ruled" aria-labelledby="long-version-heading">
         <div className="wrap">
